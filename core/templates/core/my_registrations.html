@@ -1,0 +1,48 @@
+{% extends 'core/base_dashboard.html' %} {% block page_heading %}Mes
+inscriptions{% endblock %} {% block content %}
+
+<h2>Mes événements</h2>
+
+<div class="activity-list">
+  {% for registration in registrations %}
+
+  <div class="activity-card">
+    <div>
+      <h3>{{ registration.event.title }}</h3>
+      <p>{{ registration.event.date|date:"d/m/Y" }}</p>
+      <p>{{ registration.event.location }}</p>
+    </div>
+
+    <span class="status"> {{ registration.get_status_display }} </span>
+  </div>
+
+  {% empty %}
+
+  <p>Vous n'êtes inscrit à aucun événement.</p>
+
+  {% endfor %}
+</div>
+
+<h2>Mes formations</h2>
+
+<div class="activity-list">
+  {% for enrollment in enrollments %}
+
+  <div class="activity-card">
+    <div>
+      <h3>{{ enrollment.formation.title }}</h3>
+      <p>{{ enrollment.formation.date|date:"d/m/Y" }}</p>
+      <p>{{ enrollment.formation.location }}</p>
+    </div>
+
+    <span class="status"> {{ enrollment.get_status_display }} </span>
+  </div>
+
+  {% empty %}
+
+  <p>Vous n'êtes inscrit à aucune formation.</p>
+
+  {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'core/base_dashboard.html' %} {% block page_heading %}Mes
+événements{% endblock %} {% block content %}
+
+<div class="section-header">
+  <h2>Liste de mes événements</h2>
+
+  <a href="{% url 'create_event' %}" class="primary-btn"> + Ajouter </a>
+</div>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Titre</th>
+      <th>Date</th>
+      <th>Lieu</th>
+      <th>Participants</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for event in events %}
+    <a href="{% url 'manage_participants' 'event' event.id %}">
+      Voir les participants
+    </a>
+    <tr>
+      <td>{{ event.title }}</td>
+      <td>{{ event.date|date:"d/m/Y" }}</td>
+      <td>{{ event.location }}</td>
+      <td>{{ event.registrations.count }}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+      <td colspan="4">Aucun événement créé.</td>
+    </tr>
+
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

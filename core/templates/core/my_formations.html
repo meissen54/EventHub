@@ -1,0 +1,46 @@
+{% extends 'core/base_dashboard.html' %} {% block page_heading %}Mes
+formations{% endblock %} {% block content %}
+
+<div class="section-header">
+  <h2>Liste de mes formations</h2>
+
+  <a href="{% url 'formation_create' %}" class="primary-btn">
+    + Ajouter une formation
+  </a>
+</div>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Formation</th>
+      <th>Date</th>
+      <th>Durée</th>
+      <th>Lieu</th>
+      <th>Participants</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for formation in formations %}
+    <a href="{% url 'manage_participants' 'formation' formation.id %}">
+      Voir les participants
+    </a>
+    <tr>
+      <td>{{ formation.title }}</td>
+      <td>{{ formation.date|date:"d/m/Y" }}</td>
+      <td>{{ formation.duration }}</td>
+      <td>{{ formation.location }}</td>
+      <td>{{ formation.enrollments.count }}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+      <td colspan="5">Aucune formation créée.</td>
+    </tr>
+
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

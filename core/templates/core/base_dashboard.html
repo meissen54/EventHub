@@ -1,0 +1,137 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{% block title %}EventHub Dashboard{% endblock %}</title>
+
+     <link rel="stylesheet" href="{% static 'core/css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/dashboard_forms.css' %}">
+</head>
+
+<body>
+
+    <!-- Arrière-plan animé EventHub -->
+    <div class="floating-bg-container" aria-hidden="true">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+        <div class="floating-orb orb-4"></div>
+        <div class="floating-orb orb-5"></div>
+
+        <div class="floating-star star-1">✦</div>
+        <div class="floating-star star-2">✨</div>
+        <div class="floating-star star-3">⭐</div>
+        <div class="floating-star star-4">✦</div>
+        <div class="floating-star star-5">✨</div>
+        <div class="floating-star star-6">⭐</div>
+        <div class="floating-star star-7">✦</div>
+        <div class="floating-star star-8">✨</div>
+        <div class="floating-star star-9">⭐</div>
+        <div class="floating-star star-10">✦</div>
+        <div class="floating-star star-11">✨</div>
+        <div class="floating-star star-12">⭐</div>
+    </div>
+
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <h2 class="logo">EventHub<span>.</span></h2>
+        <!-- Arrière-plan animé EventHub -->
+        <div class="floating-bg-container" aria-hidden="true">
+          <div class="floating-orb orb-1"></div>
+          <div class="floating-orb orb-2"></div>
+          <div class="floating-orb orb-3"></div>
+          <div class="floating-orb orb-4"></div>
+          <div class="floating-orb orb-5"></div>
+
+          <div class="floating-star star-1">✦</div>
+          <div class="floating-star star-2">✨</div>
+          <div class="floating-star star-3">⭐</div>
+          <div class="floating-star star-4">✦</div>
+          <div class="floating-star star-5">✨</div>
+          <div class="floating-star star-6">⭐</div>
+          <div class="floating-star star-7">✦</div>
+          <div class="floating-star star-8">✨</div>
+          <div class="floating-star star-9">⭐</div>
+          <div class="floating-star star-10">✦</div>
+          <div class="floating-star star-11">✨</div>
+          <div class="floating-star star-12">⭐</div>
+        </div>
+        <div class="user-info">
+          <div class="avatar">{{ request.user.username|first|upper }}</div>
+
+          <div>
+            <strong>{{ request.user.username }}</strong>
+            <small>{{ dashboard_role }}</small>
+          </div>
+        </div>
+
+        <nav class="menu">
+          {% if dashboard_role == "Organisateur" %}
+          <a href="{% url 'organizer_dashboard' %}">
+            <span>⌂</span> Dashboard
+          </a>
+          {% elif dashboard_role == "Formateur" %}
+          <a href="{% url 'trainer_dashboard' %}"> <span>⌂</span> Dashboard </a>
+          {% elif dashboard_role == "Participant" %}
+          <a href="{% url 'participant_dashboard' %}">
+            <span>⌂</span> Dashboard
+          </a>
+          {% endif %} {% if dashboard_role == "Organisateur" %}
+
+          <a href="{% url 'create_event' %}">
+            <span>＋</span> Créer un événement
+          </a>
+
+          <a href="{% url 'my_events' %}"> <span>▣</span> Mes événements </a>
+
+          {% elif dashboard_role == "Formateur" %}
+
+          <a href="{% url 'formation_create' %}">
+            <span>＋</span> Créer une formation
+          </a>
+
+          <a href="{% url 'my_formations' %}">
+            <span>▣</span> Mes formations
+          </a>
+
+          {% elif dashboard_role == "Participant" %}
+
+          <a href="{% url 'events' %}">
+            <span>⌕</span> Explorer les événements
+          </a>
+
+          <a href="{% url 'my_registrations' %}">
+            <span>▣</span> Mes inscriptions
+          </a>
+
+          {% endif %}
+
+          <a href="{% url 'profile' %}"> <span>♙</span> Mon profil </a>
+
+          <a href="{% url 'logout' %}"> <span>↪</span> Déconnexion </a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h3>{% block page_heading %}Dashboard{% endblock %}</h3>
+            <p>Bienvenue sur votre espace EventHub</p>
+          </div>
+
+          <div class="top-user">{{ request.user.username }}</div>
+        </header>
+
+        {% if messages %} {% for message in messages %}
+        <div class="message">{{ message }}</div>
+        {% endfor %} {% endif %}
+
+        <section class="content">{% block content %} {% endblock %}</section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -15,8 +15,8 @@ html {
 body {
   min-height: 100vh;
   font-family: Arial, Helvetica, sans-serif;
-  background: #f6f7f8;
-  color: #252235;
+  background: #f5f6fa;
+  color: #263248;
 }
 
 button,
@@ -38,36 +38,28 @@ button {
   top: 0;
   left: 0;
   right: 0;
-
   height: 72px;
-
   background: #ffffff;
-  border-bottom: 1px solid #e5e5e5;
-
+  border-bottom: 1px solid #edf0f5;
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   padding: 0 28px;
-
   z-index: 2000;
 }
-
-/* LOGO */
 
 .logo {
   display: flex;
   align-items: center;
   gap: 10px;
-
   font-size: 21px;
   font-weight: 700;
+  color: #263248;
 }
 
 .logo-symbol {
   width: 30px;
   height: 30px;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,12 +68,10 @@ button {
 
 .logo-symbol span {
   display: block;
-
   width: 9px;
   height: 25px;
-
-  background: #f05537;
-  border-radius: 2px;
+  background: #3978df;
+  border-radius: 3px;
 }
 
 .logo-symbol span:first-child {
@@ -92,8 +82,6 @@ button {
   transform: rotate(12deg);
 }
 
-/* NAVBAR RIGHT */
-
 .navbar-right {
   display: flex;
   align-items: center;
@@ -101,7 +89,7 @@ button {
 }
 
 .updates {
-  color: #333;
+  color: #526078;
   text-decoration: none;
   font-size: 14px;
 }
@@ -109,10 +97,8 @@ button {
 .notification-button {
   border: 0;
   background: transparent;
-
   display: grid;
   place-items: center;
-
   padding: 6px;
 }
 
@@ -125,27 +111,23 @@ button {
   display: flex;
   align-items: center;
   gap: 9px;
-
   font-size: 14px;
+  color: #263248;
 }
 
 .avatar {
   width: 36px;
   height: 36px;
-
   border-radius: 50%;
-
-  background: #f05537;
+  background: #3978df;
   color: white;
-
   display: grid;
   place-items: center;
-
   font-weight: 700;
 }
 
 .account-arrow {
-  color: #555;
+  color: #8490a3;
 }
 
 /* =========================================================
@@ -159,68 +141,53 @@ button {
 
 /* =========================================================
    LEFT SIDEBAR
-   FIXED DURING SCROLL
 ========================================================= */
 
 .left-navigation {
   position: fixed;
-
   left: 0;
   top: 72px;
   bottom: 0;
-
   width: 390px;
-
   background: #ffffff;
-  border-right: 1px solid #e5e5e5;
-
+  border-right: 1px solid #edf0f5;
   display: flex;
-
   z-index: 1500;
 }
 
-/* ICON BAR */
-
 .icon-bar {
   width: 72px;
-
-  border-right: 1px solid #eeeeee;
-
+  border-right: 1px solid #edf0f5;
   display: flex;
   flex-direction: column;
   align-items: center;
-
   gap: 12px;
-
   padding: 22px 0;
 }
 
 .navigation-icon {
   width: 44px;
   height: 44px;
-
   border-radius: 8px;
-
   display: grid;
   place-items: center;
-
-  color: #5b5b5b;
+  color: #526078;
   text-decoration: none;
 }
 
 .navigation-icon:hover {
-  background: #f4f4f4;
+  background: #edf3fc;
+  color: #3978df;
 }
 
 .navigation-icon.selected {
-  background: #fce8e4;
-  color: #f05537;
+  background: #edf3fc;
+  color: #3978df;
 }
 
 .navigation-icon svg {
   width: 22px;
   height: 22px;
-
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
@@ -236,9 +203,7 @@ button {
 
 .create-sidebar {
   width: 318px;
-
   padding: 28px 24px;
-
   overflow-y: auto;
 }
 
@@ -246,11 +211,14 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
-
   margin-bottom: 24px;
-
   font-size: 14px;
-  color: #333;
+  color: #526078;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: #3978df;
 }
 
 .back-arrow {
@@ -261,50 +229,38 @@ button {
 
 .event-card {
   position: relative;
-
-  border: 1px solid #ddd;
-  border-radius: 8px;
-
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
   background: white;
-
   padding: 20px;
-
   margin-bottom: 30px;
-
   overflow: hidden;
+  box-shadow: 0 3px 12px #00000008;
 }
 
 .card-decoration {
   position: absolute;
-
   top: 0;
   left: 0;
   right: 0;
-
-  height: 6px;
-
-  background: #f05537;
+  height: 5px;
+  background: #3978df;
 }
 
 .event-card h2 {
   font-size: 19px;
   line-height: 1.3;
-
   margin: 10px 0 16px;
-
   word-break: break-word;
+  color: #263248;
 }
 
 .event-date {
   display: flex;
   align-items: center;
-
   gap: 8px;
-
-  color: #666;
-
+  color: #8490a3;
   font-size: 12px;
-
   margin-bottom: 17px;
 }
 
@@ -314,14 +270,11 @@ button {
 }
 
 .status-button {
-  border: 1px solid #ddd;
-
-  background: #f6f6f6;
-
-  border-radius: 5px;
-
+  border: 1px solid #dce2eb;
+  background: #f5f6fa;
+  color: #526078;
+  border-radius: 7px;
   padding: 8px 11px;
-
   font-size: 13px;
 }
 
@@ -330,63 +283,49 @@ button {
 .steps-label {
   font-size: 12px;
   text-transform: uppercase;
-
   letter-spacing: 0.04em;
-
   font-weight: 700;
-
-  color: #777;
-
+  color: #8490a3;
   margin-bottom: 20px;
 }
 
 .step {
   display: flex;
-
   gap: 13px;
-
   margin-bottom: 23px;
 }
 
 .step-indicator {
   width: 22px;
   height: 22px;
-
   flex: 0 0 22px;
-
   border-radius: 50%;
-
-  border: 2px solid #cfcfcf;
-
+  border: 2px solid #cfd6e2;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .step.active .step-indicator {
-  border-color: #f05537;
+  border-color: #3978df;
 }
 
 .step.active .step-indicator div {
   width: 10px;
   height: 10px;
-
   border-radius: 50%;
-
-  background: #f05537;
+  background: #3978df;
 }
 
 .step-information h3 {
   font-size: 14px;
+  color: #263248;
 }
 
 .step-information p {
   font-size: 12px;
-
   line-height: 1.5;
-
-  color: #666;
-
+  color: #8490a3;
   margin-top: 7px;
 }
 
@@ -400,50 +339,42 @@ button {
 
 .main {
   margin-left: 390px;
-
   width: calc(100% - 390px);
-
   min-height: calc(100vh - 72px);
-
   padding: 42px 60px 130px;
-
   position: relative;
+  z-index: 10;
 }
 
 /* PREVIEW */
 
 .preview-button {
   position: absolute;
-
   top: 24px;
   right: 60px;
-
   height: 42px;
-
   padding: 0 16px;
-
-  border: 1px solid #cfcfcf;
-  border-radius: 6px;
-
+  border: 1px solid #dce2eb;
+  border-radius: 7px;
   background: white;
-
+  color: #263248;
   display: flex;
   align-items: center;
   gap: 8px;
-
   font-size: 14px;
+}
+
+.preview-button:hover {
+  background: #edf3fc;
+  color: #3978df;
 }
 
 .preview-button svg {
   width: 20px;
   height: 20px;
-
   fill: none;
-
   stroke: currentColor;
-
   stroke-width: 1.7;
-
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -452,9 +383,7 @@ button {
 
 .event-form {
   width: min(920px, 100%);
-
   margin: 54px auto 0;
-
   padding-bottom: 40px;
 }
 
@@ -464,38 +393,28 @@ button {
 
 .cover-container {
   height: 500px;
-
   position: relative;
-
   overflow: hidden;
-
-  border-radius: 8px;
-
-  background: #ddd;
-
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  background: #edf0f5;
+  box-shadow: 0 3px 12px #00000008;
 }
 
 .cover-image {
   width: 100%;
   height: 100%;
-
   display: block;
-
   object-fit: cover;
 }
 
 .cover-overlay {
   position: absolute;
-
   inset: 0;
-
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.02),
-    rgba(0, 0, 0, 0.25)
+    rgba(38, 50, 72, 0.02),
+    rgba(38, 50, 72, 0.25)
   );
-
   pointer-events: none;
 }
 
@@ -503,33 +422,22 @@ button {
 
 .upload-card {
   position: absolute;
-
   left: 50%;
   top: 50%;
-
   transform: translate(-50%, -50%);
-
   width: 145px;
   min-height: 125px;
-
   background: white;
-
-  border-radius: 8px;
-
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
-
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
-
   gap: 4px;
-
   font-size: 14px;
-
+  color: #263248;
   cursor: pointer;
-
   z-index: 3;
 }
 
@@ -540,27 +448,19 @@ button {
 .upload-circle {
   width: 40px;
   height: 40px;
-
   border-radius: 50%;
-
   display: grid;
   place-items: center;
-
-  color: #f05537;
-
+  color: #3978df;
   margin-bottom: 5px;
 }
 
 .upload-circle svg {
   width: 26px;
   height: 26px;
-
   fill: none;
-
   stroke: currentColor;
-
   stroke-width: 1.8;
-
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -569,30 +469,21 @@ button {
 
 .cover-plus {
   position: absolute;
-
   right: 20px;
   bottom: 20px;
-
   width: 44px;
   height: 44px;
-
   border: 0;
-
   border-radius: 50%;
-
   background: white;
-
-  color: #333;
-
+  color: #3978df;
   font-size: 29px;
-
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
-
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
   z-index: 5;
 }
 
 .cover-plus:hover {
-  background: #f05537;
+  background: #3978df;
   color: white;
 }
 
@@ -600,27 +491,19 @@ button {
 
 .cover-slider {
   position: absolute;
-
   left: 50%;
   bottom: 22px;
-
   transform: translateX(-50%);
-
   display: flex;
-
   gap: 7px;
-
   z-index: 4;
 }
 
 .cover-slider span {
   width: 8px;
   height: 8px;
-
   border-radius: 50%;
-
   background: white;
-
   opacity: 0.75;
 }
 
@@ -634,96 +517,71 @@ button {
 
 .event-information {
   margin-top: 24px;
-
   background: white;
-
-  border: 1px solid #ddd;
-
-  border-radius: 8px;
-
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
   padding: 28px 30px;
-
   display: flex;
-
   align-items: flex-start;
-
   gap: 20px;
+  box-shadow: 0 3px 12px #00000008;
 }
 
 .event-information-content {
   flex: 1;
-
   min-width: 0;
 }
 
 .event-title {
   width: 100%;
-
   border: 0;
   outline: 0;
-
   background: transparent;
-
   font-size: 30px;
-
   font-weight: 700;
-
-  color: #252235;
-
+  color: #263248;
   padding: 3px 0 8px;
 }
 
 .event-title::placeholder {
-  color: #9b9b9b;
+  color: #aab5c8;
 }
 
 .event-summary {
   width: 100%;
-
   min-height: 72px;
-
   resize: vertical;
-
   border: 0;
-
-  border-top: 1px solid #eee;
-
+  border-top: 1px solid #edf0f5;
   background: transparent;
-
   outline: 0;
-
   margin-top: 8px;
-
   padding: 14px 0 4px;
-
   font-size: 15px;
-
   line-height: 1.5;
+  color: #526078;
+}
 
-  color: #555;
+.event-title:focus,
+.event-summary:focus {
+  border-color: #3978df;
 }
 
 .information-plus {
   width: 40px;
   height: 40px;
-
   flex: 0 0 40px;
-
-  border: 1px solid #ccc;
-
+  border: 1px solid #dce2eb;
   border-radius: 50%;
-
   background: white;
-
+  color: #3978df;
   font-size: 25px;
 }
 
 .information-plus:hover {
-  background: #f05537;
-
+  background: #3978df;
   color: white;
-
-  border-color: #f05537;
+  border-color: #3978df;
 }
 
 /* =========================================================
@@ -732,92 +590,63 @@ button {
 
 .details-card {
   position: relative;
-
   width: 100%;
-
   background: white;
-
-  border: 2px solid #e9e9ef;
-
-  border-radius: 10px;
-
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
   margin-top: 30px;
-
   padding: 32px;
+  box-shadow: 0 3px 12px #00000008;
 }
-
-/* DATE LOCATION CARD */
 
 .date-location-card {
   min-height: 350px;
-
   display: grid;
-
   grid-template-columns: 1fr 1px 1fr;
-
   gap: 38px;
-
   align-items: start;
-
-  border-color: #3159ff;
 }
 
 .details-column h2 {
-  font-size: 30px;
-
+  font-size: 25px;
   margin-bottom: 32px;
-
-  color: #29233d;
+  color: #263248;
 }
 
 .details-divider {
   width: 1px;
-
   height: 46px;
-
-  background: #dcdce4;
-
+  background: #edf0f5;
   margin-top: 42px;
 }
 
 .detail-row {
   display: flex;
-
   align-items: flex-start;
-
   gap: 15px;
 }
 
 .detail-icon {
   width: 22px;
   height: 22px;
-
   flex: 0 0 22px;
-
   fill: none;
-
-  stroke: #000;
-
+  stroke: #526078;
   stroke-width: 2;
-
   stroke-linecap: round;
-
   stroke-linejoin: round;
 }
 
 .detail-content {
   display: flex;
   flex-direction: column;
-
   gap: 18px;
 }
 
 .detail-content strong {
-  font-size: 17px;
-
+  font-size: 16px;
   line-height: 1.5;
-
-  color: #0e0b1d;
+  color: #263248;
 }
 
 .location-placeholder {
@@ -826,15 +655,10 @@ button {
 
 .map-button {
   width: fit-content;
-
   border: 0;
-
   background: transparent;
-
-  color: #3159ff;
-
+  color: #3978df;
   font-size: 15px;
-
   padding: 0;
 }
 
@@ -848,29 +672,20 @@ button {
 
 .section-plus {
   position: absolute;
-
   top: 12px;
   right: 12px;
-
   width: 46px;
   height: 46px;
-
   border: 0;
-
   border-radius: 50%;
-
-  background: #f8f8fb;
-
-  color: #3159ff;
-
+  background: #edf3fc;
+  color: #3978df;
   font-size: 35px;
-
   line-height: 1;
 }
 
 .section-plus:hover {
-  background: #3159ff;
-
+  background: #3978df;
   color: white;
 }
 
@@ -880,31 +695,24 @@ button {
 
 .overview-card {
   min-height: 125px;
-
   padding: 32px;
 }
 
 .section-header {
   position: relative;
-
   padding-right: 60px;
-
   margin-bottom: 30px;
 }
 
 .section-header h2 {
-  font-size: 30px;
-
-  color: #29233d;
+  font-size: 25px;
+  color: #263248;
 }
 
 .overview-card p {
-  font-size: 17px;
-
+  font-size: 16px;
   line-height: 1.55;
-
-  color: #403a52;
-
+  color: #526078;
   max-width: 850px;
 }
 
@@ -914,9 +722,6 @@ button {
 
 .good-to-know-card {
   min-height: 400px;
-
-  border-color: #3159ff;
-
   padding: 32px;
 }
 
@@ -925,41 +730,31 @@ button {
 }
 
 .good-section h3 {
-  font-size: 24px;
-
-  font-weight: 500;
-
-  color: #29233d;
-
+  font-size: 21px;
+  font-weight: 600;
+  color: #263248;
   margin-bottom: 28px;
 }
 
-/* HIGHLIGHT BUTTONS */
-
 .highlight-buttons {
   display: flex;
-
   flex-wrap: wrap;
-
   gap: 18px;
 }
 
 .highlight-buttons button {
   background: white;
-
-  border: 1px solid #39324b;
-
+  border: 1px solid #dce2eb;
   border-radius: 8px;
-
   padding: 7px 12px;
-
   font-size: 14px;
-
-  color: #29233d;
+  color: #526078;
 }
 
 .highlight-buttons button:hover {
-  background: #f5f5fa;
+  background: #edf3fc;
+  color: #3978df;
+  border-color: #3978df;
 }
 
 /* FAQ */
@@ -970,23 +765,16 @@ button {
 
 .faq-tip {
   font-size: 16px;
-
-  color: #403a52;
-
+  color: #526078;
   margin-bottom: 24px;
 }
 
 .add-question {
   border: 0;
-
   background: transparent;
-
-  color: #3159ff;
-
+  color: #3978df;
   font-size: 16px;
-
   font-weight: 600;
-
   padding: 0;
 }
 
@@ -996,163 +784,103 @@ button {
 
 /* =========================================================
    SAVE BUTTON
-   FIXED DURING SCROLL
 ========================================================= */
 
 .save-button {
   position: fixed;
-
   right: 35px;
   bottom: 25px;
-
   z-index: 3000;
-
   border: 0;
-
   border-radius: 7px;
-
-  background: #f05537;
-
+  background: #3978df;
   color: white;
-
-  padding: 14px 25px;
-
+  padding: 12px 18px;
   min-width: 185px;
-
-  font-size: 15px;
-
+  font-size: 14px;
   font-weight: 700;
-
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 3px 12px #00000018;
 }
 
 .save-button:hover {
-  background: #d9472c;
-
+  background: #245fbd;
   transform: translateY(-1px);
 }
+
 /* =========================================================
    FLOATING BACKGROUND
 ========================================================= */
 
 .floating-bg-container {
   position: fixed;
-
   inset: 0;
-
   width: 100%;
   height: 100vh;
-
   overflow: hidden;
-
   pointer-events: none;
-
   z-index: 0;
 }
 
-/* =========================================================
-   ORBS
-========================================================= */
-
 .floating-orb {
   position: absolute;
-
   border-radius: 50%;
-
   filter: blur(70px);
-
-  opacity: 0.35;
-
+  opacity: 0.25;
   animation: floatingOrb 12s ease-in-out infinite alternate;
 }
-
-/* Orb 1 */
 
 .orb-1 {
   width: 300px;
   height: 300px;
-
   top: 5%;
   left: 5%;
-
-  background: #ffd8d0;
-
+  background: #dce8fa;
   animation-delay: 0s;
 }
-
-/* Orb 2 */
 
 .orb-2 {
   width: 250px;
   height: 250px;
-
   top: 35%;
   right: 5%;
-
   background: #d8ddff;
-
   animation-delay: 2s;
 }
-
-/* Orb 3 */
 
 .orb-3 {
   width: 220px;
   height: 220px;
-
   bottom: 5%;
   left: 25%;
-
-  background: #ffe8b8;
-
+  background: #edf3fc;
   animation-delay: 4s;
 }
-
-/* Orb 4 */
 
 .orb-4 {
   width: 180px;
   height: 180px;
-
   top: 20%;
   left: 50%;
-
-  background: #eadbff;
-
+  background: #dce8fa;
   animation-delay: 6s;
 }
-
-/* Orb 5 */
 
 .orb-5 {
   width: 260px;
   height: 260px;
-
   bottom: -50px;
   right: 25%;
-
-  background: #ffd9ec;
-
+  background: #e3eaff;
   animation-delay: 8s;
 }
 
-/* =========================================================
-   STARS
-========================================================= */
-
 .floating-star {
   position: absolute;
-
-  color: #f6c945;
-
+  color: #3978df;
   font-size: 18px;
-
-  opacity: 0.65;
-
+  opacity: 0.45;
   animation: floatingStar 5s ease-in-out infinite;
 }
-
-/* Position des étoiles */
 
 .star-1 {
   top: 8%;
@@ -1174,7 +902,6 @@ button {
   top: 10%;
   left: 72%;
 }
-
 .star-6 {
   top: 28%;
   left: 92%;
@@ -1195,7 +922,6 @@ button {
   top: 45%;
   left: 68%;
 }
-
 .star-11 {
   top: 52%;
   left: 88%;
@@ -1216,7 +942,6 @@ button {
   top: 70%;
   left: 58%;
 }
-
 .star-16 {
   top: 62%;
   left: 78%;
@@ -1237,7 +962,6 @@ button {
   top: 80%;
   left: 52%;
 }
-
 .star-21 {
   top: 90%;
   left: 70%;
@@ -1258,7 +982,6 @@ button {
   top: 50%;
   left: 15%;
 }
-
 .star-26 {
   top: 48%;
   left: 35%;
@@ -1288,11 +1011,9 @@ button {
   0% {
     transform: translate(0, 0) scale(1);
   }
-
   50% {
     transform: translate(30px, -25px) scale(1.08);
   }
-
   100% {
     transform: translate(-20px, 25px) scale(0.95);
   }
@@ -1301,55 +1022,18 @@ button {
 @keyframes floatingStar {
   0% {
     transform: translateY(0) rotate(0deg);
-    opacity: 0.35;
+    opacity: 0.25;
   }
-
   50% {
     transform: translateY(-12px) rotate(15deg);
-    opacity: 0.85;
+    opacity: 0.65;
   }
-
   100% {
     transform: translateY(0) rotate(0deg);
-    opacity: 0.35;
+    opacity: 0.25;
   }
 }
 
-/* =========================================================
-   LE CONTENU RESTE AU-DESSUS DE L'ARRIÈRE-PLAN
-========================================================= */
-
-.top-navbar,
-.left-navigation,
-.main,
-.save-button {
-  position: fixed;
-}
-
-/* Correction spécifique du main */
-
-.main {
-  position: relative;
-  z-index: 10;
-}
-
-/* Sidebar */
-
-.left-navigation {
-  z-index: 1500;
-}
-
-/* Navbar */
-
-.top-navbar {
-  z-index: 2000;
-}
-
-/* Save */
-
-.save-button {
-  z-index: 3000;
-}
 /* =========================================================
    RESPONSIVE
 ========================================================= */
@@ -1365,15 +1049,12 @@ button {
 
   .create-sidebar {
     width: 266px;
-
     padding: 24px 18px;
   }
 
   .main {
     margin-left: 330px;
-
     width: calc(100% - 330px);
-
     padding-left: 30px;
     padding-right: 30px;
   }
@@ -1396,8 +1077,6 @@ button {
   }
 }
 
-/* TABLET / MOBILE */
-
 @media (max-width: 760px) {
   .top-navbar {
     padding: 0 16px;
@@ -1414,9 +1093,7 @@ button {
 
   .main {
     margin-left: 0;
-
     width: 100%;
-
     padding: 28px 15px 110px;
   }
 
@@ -1447,7 +1124,7 @@ button {
 
   .details-column h2,
   .section-header h2 {
-    font-size: 25px;
+    font-size: 22px;
   }
 
   .good-to-know-card {
@@ -1457,7 +1134,6 @@ button {
   .save-button {
     right: 15px;
     bottom: 15px;
-
     min-width: 170px;
   }
 }

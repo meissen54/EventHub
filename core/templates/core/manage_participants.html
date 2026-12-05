@@ -1,0 +1,38 @@
+{% extends 'core/base_dashboard.html' %} {% block page_heading %}Gestion des
+participants{% endblock %} {% block content %}
+
+<h2>{{ activity.title }}</h2>
+
+<p>Liste des participants inscrits à cette activité.</p>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Nom d'utilisateur</th>
+      <th>Email</th>
+      <th>Date d'inscription</th>
+      <th>Statut</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for item in participants %}
+
+    <tr>
+      <td>{{ item.participant.username }}</td>
+      <td>{{ item.participant.email }}</td>
+      <td>{{ item.registered_at|date:"d/m/Y" }}</td>
+      <td>{{ item.get_status_display }}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+      <td colspan="4">Aucun participant inscrit.</td>
+    </tr>
+
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

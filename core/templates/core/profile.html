@@ -1,0 +1,48 @@
+{% extends 'core/base_dashboard.html' %} {% block title %}Mon profil |
+EventHub{% endblock %} {% block page_heading %}Mon profil{% endblock %} {% block
+content %} {% block content %}
+
+<div class="profile-page">
+  <div class="profile-header">
+    <div class="profile-avatar">{{ request.user.username|first|upper }}</div>
+
+    <div>
+      <h2>{{ request.user.first_name }} {{ request.user.last_name }}</h2>
+
+      <p>{{ request.user.email }}</p>
+
+      <span class="profile-role"> {{ profile.get_role_display }} </span>
+    </div>
+  </div>
+
+  <div class="profile-details">
+    <h3>Informations personnelles</h3>
+
+    <div class="profile-grid">
+      <div class="profile-field">
+        <label>Nom d'utilisateur</label>
+        <p>{{ request.user.username }}</p>
+      </div>
+
+      <div class="profile-field">
+        <label>Adresse email</label>
+        <p>{{ request.user.email }}</p>
+      </div>
+
+      <div class="profile-field">
+        <label>Type de compte</label>
+        <p>{{ profile.get_role_display }}</p>
+      </div>
+
+      <div class="profile-field">
+        <label>Date d'inscription</label>
+        <p>{{ request.user.date_joined|date:"d/m/Y" }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-actions">
+    <a href="{% url 'dashboard' %}" class="cancel-btn"> Retour au dashboard </a>
+  </div>
+</div>
+{% endblock %}

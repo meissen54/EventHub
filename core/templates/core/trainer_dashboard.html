@@ -1,0 +1,50 @@
+{% extends 'core/base_dashboard.html' %} {% block title %} Espace Formateur |
+EventHub {% endblock %} {% block page_heading %} Tableau de bord formateur {%
+endblock %} {% block content %}{% endblock %}
+
+<h2>Vue d'ensemble</h2>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <h4>Mes formations</h4>
+    <h2>{{ total_formations }}</h2>
+    <p>Formations créées</p>
+  </div>
+
+  <div class="stat-card">
+    <h4>Participants</h4>
+    <h2>{{ total_students }}</h2>
+    <p>Participants inscrits</p>
+  </div>
+</div>
+
+<div class="section-header">
+  <h2>Mes dernières formations</h2>
+
+  <a href="{% url 'formation_create' %}" class="primary-btn">
+    + Créer une formation
+  </a>
+</div>
+
+<div class="activity-list">
+  {% for formation in formations %}
+
+  <div class="activity-card">
+    <div>
+      <h3>{{ formation.title }}</h3>
+      <p>{{ formation.location }}</p>
+      <p>{{ formation.date|date:"d/m/Y H:i" }}</p>
+      <p>Durée : {{ formation.duration }}</p>
+    </div>
+
+    <span class="status"> {{ formation.enrollments.count }} inscriptions </span>
+  </div>
+
+  {% empty %}
+
+  <p>Vous n'avez pas encore créé de formations.</p>
+
+  {% endfor %}
+</div>
+
+{% endblock %}
