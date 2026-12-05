@@ -1,0 +1,91 @@
+/* FORMATION FIELDS */
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.form-fields label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.form-fields input,
+.form-fields select,
+.form-fields textarea,
+.module-item input,
+.module-item textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #e3e3e9;
+  border-radius: 10px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.form-fields input:focus,
+.form-fields select:focus,
+.form-fields textarea:focus {
+  border-color: #8064e9;
+  box-shadow: 0 0 0 3px rgba(128, 100, 233, 0.1);
+}
+
+.form-fields textarea,
+.module-item textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.module-item {
+  padding: 20px;
+  margin: 15px 0;
+  background: #faf9ff;
+  border: 1px solid #e8e3fa;
+  border-radius: 12px;
+}
+
+.module-item h3 {
+  margin-bottom: 15px;
+  color: #7055d9;
+}
+
+.module-item input,
+.module-item textarea {
+  margin-bottom: 12px;
+}
+
+.remove-module {
+  border: none;
+  background: #fff0f0;
+  color: #d44b4b;
+  padding: 9px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#location-field,
+#online-field,
+#price-field {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .date-location-card {
+    flex-direction: column;
+  }
+
+  .details-divider {
+    display: none;
+  }
+
+  .form-fields {
+    width: 100%;
+  }
+}

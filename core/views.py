@@ -70,7 +70,8 @@ def home(request):
 def create_event(request):
     return render(request, "core/event_create.html")
 
-
+def formation_create(request):
+    return render(request, 'core/formation_create.html')
 # =========================
 # CONNEXION
 # =========================

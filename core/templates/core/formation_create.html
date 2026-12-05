@@ -1,0 +1,708 @@
+{% load static %}
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Créer une formation | EventHub</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/event_create.css' %}">
+</head>
+
+<body>
+
+<!-- ================= BACKGROUND ================= -->
+
+<div class="floating-bg-container" aria-hidden="true">
+    <div class="floating-orb orb-1"></div>
+    <div class="floating-orb orb-2"></div>
+    <div class="floating-orb orb-3"></div>
+    <div class="floating-orb orb-4"></div>
+    <div class="floating-orb orb-5"></div>
+
+    <div class="floating-star star-1">✦</div>
+    <div class="floating-star star-2">✨</div>
+    <div class="floating-star star-3">⭐</div>
+    <div class="floating-star star-4">✦</div>
+    <div class="floating-star star-5">✨</div>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="top-navbar">
+
+    <div class="logo">
+        <div class="logo-symbol">
+            <span></span>
+            <span></span>
+        </div>
+        <span class="logo-text">eventhub</span>
+    </div>
+
+    <div class="navbar-right">
+
+        <a href="#" class="updates">Mises à jour</a>
+
+        <button type="button" class="notification-button">
+            <svg viewBox="0 0 24 24">
+                <path d="M18 8A6 6 0 0 0 6 8C6 15 3 15 3 17H21C21 15 18 15 18 8Z"/>
+                <path d="M10 21H14"/>
+            </svg>
+        </button>
+
+        <div class="account">
+            <div class="avatar">RT</div>
+            <span class="account-name">rahma tabib</span>
+            <span class="account-arrow">⌄</span>
+        </div>
+
+    </div>
+</header>
+
+<!-- ================= APPLICATION ================= -->
+
+<div class="application">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="left-navigation">
+
+        <div class="icon-bar">
+
+            <a href="{% url 'home' %}"
+               class="navigation-icon"
+               title="Accueil">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 10.5L12 3L21 10.5V21H14V15H10V21H3V10.5Z"/>
+                </svg>
+            </a>
+
+            <a href="#"
+               class="navigation-icon selected"
+               title="Mes formations">
+                <svg viewBox="0 0 24 24">
+                    <path d="M2 9L12 4L22 9L12 14L2 9Z"/>
+                    <path d="M6 11V17C9 20 15 20 18 17V11"/>
+                    <path d="M22 9V16"/>
+                </svg>
+            </a>
+
+            <a href="#" class="navigation-icon" title="Apprenants">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="9" cy="8" r="4"/>
+                    <path d="M2 21C2 16 5 14 9 14C13 14 16 16 16 21"/>
+                    <path d="M17 5C20 5 22 7 22 10"/>
+                    <path d="M18 14C21 15 22 17 22 20"/>
+                </svg>
+            </a>
+
+            <a href="#" class="navigation-icon" title="Statistiques">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 20V10"/>
+                    <path d="M10 20V4"/>
+                    <path d="M16 20V8"/>
+                    <path d="M22 20V2"/>
+                </svg>
+            </a>
+
+            <a href="#" class="navigation-icon bottom-icon"
+               title="Paramètres">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15L21 16L20 20L16 20L14 21H10L8 20L4 20L3 16L5 14L3 10L4 6L8 6L10 3H14L16 4L20 4L21 8L19 10Z"/>
+                </svg>
+            </a>
+
+        </div>
+
+        <!-- ================= FORMATION SIDEBAR ================= -->
+
+        <div class="create-sidebar">
+
+            <div class="back-link">
+                <span class="back-arrow">‹</span>
+                <span>Retour aux formations</span>
+            </div>
+
+            <div class="event-card">
+
+                <div class="card-decoration"></div>
+
+                <h2 id="sidebar-title">
+                    Formation sans titre
+                </h2>
+
+                <div class="event-date">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7V12L16 14"/>
+                    </svg>
+
+                    <span id="sidebar-duration">
+                        Durée non définie
+                    </span>
+                </div>
+
+                <button type="button" class="status-button">
+                    Brouillon <span>⌄</span>
+                </button>
+
+            </div>
+
+            <div class="steps-label">Étapes</div>
+
+            <div class="step active">
+                <div class="step-indicator">
+                    <div></div>
+                </div>
+
+                <div class="step-information">
+                    <h3>Construire la page de formation</h3>
+                    <p>
+                        Présentez votre formation et donnez envie
+                        aux apprenants de s'inscrire.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step disabled">
+                <div class="step-indicator"></div>
+
+                <div class="step-information">
+                    <h3>Ajouter le programme</h3>
+                </div>
+            </div>
+
+            <div class="step disabled">
+                <div class="step-indicator"></div>
+
+                <div class="step-information">
+                    <h3>Définir le tarif</h3>
+                </div>
+            </div>
+
+            <div class="step disabled">
+                <div class="step-indicator"></div>
+
+                <div class="step-information">
+                    <h3>Publier la formation</h3>
+                </div>
+            </div>
+
+        </div>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <button type="button" class="preview-button">
+            <svg viewBox="0 0 24 24">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+            Aperçu
+        </button>
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              class="event-form"
+              id="formation-form">
+
+            {% csrf_token %}
+
+            <!-- ================= COVER ================= -->
+
+            <section class="cover-container">
+
+                <img
+                    src="{% static 'core/images/groupe.png' %}"
+                    class="cover-image"
+                    id="cover-image"
+                    alt="Couverture de la formation">
+
+                <div class="cover-overlay"></div>
+
+                <label for="cover-upload" class="upload-card">
+
+                    <div class="upload-circle">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 16V4"/>
+                            <path d="M7 9l5-5 5 5"/>
+                            <path d="M5 20h14"/>
+                        </svg>
+                    </div>
+
+                    <span>Télécharger l'image</span>
+                </label>
+
+                <input
+                    type="file"
+                    id="cover-upload"
+                    name="cover_image"
+                    accept="image/*"
+                    hidden>
+
+            </section>
+
+            <!-- ================= GENERAL INFORMATION ================= -->
+
+            <section class="event-information">
+
+                <div class="event-information-content">
+
+                    <input
+                        type="text"
+                        name="title"
+                        id="formation-title"
+                        class="event-title"
+                        placeholder="Titre de votre formation"
+                        required
+                        autocomplete="off">
+
+                    <textarea
+                        name="summary"
+                        id="formation-summary"
+                        class="event-summary"
+                        placeholder="Présentez brièvement votre formation et ce que les apprenants vont découvrir...">
+                    </textarea>
+
+                </div>
+
+            </section>
+
+            <!-- ================= CATEGORY AND LEVEL ================= -->
+
+            <section class="details-card">
+
+                <div class="section-header">
+                    <h2>Informations générales</h2>
+                </div>
+
+                <div class="form-fields">
+
+                    <label>Catégorie de formation</label>
+
+                    <select name="category" required>
+                        <option value="">Choisir une catégorie</option>
+                        <option value="informatique">Informatique</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="design">Design</option>
+                        <option value="business">Business</option>
+                        <option value="management">Management</option>
+                        <option value="langues">Langues</option>
+                        <option value="autre">Autre</option>
+                    </select>
+
+                    <label>Niveau de formation</label>
+
+                    <select name="level" required>
+                        <option value="">Choisir le niveau</option>
+                        <option value="debutant">Débutant</option>
+                        <option value="intermediaire">Intermédiaire</option>
+                        <option value="avance">Avancé</option>
+                        <option value="tous">Tous les niveaux</option>
+                    </select>
+
+                    <label>Langue de formation</label>
+
+                    <select name="language">
+                        <option value="fr">Français</option>
+                        <option value="ar">Arabe</option>
+                        <option value="en">Anglais</option>
+                    </select>
+
+                </div>
+
+            </section>
+
+            <!-- ================= DURATION AND MODALITY ================= -->
+
+            <section class="details-card date-location-card">
+
+                <div class="details-column">
+
+                    <h2>Durée et calendrier</h2>
+
+                    <div class="form-fields">
+
+                        <label>Durée totale</label>
+
+                        <input
+                            type="number"
+                            name="duration"
+                            id="formation-duration"
+                            placeholder="Ex : 20"
+                            min="1">
+
+                        <select name="duration_unit">
+                            <option value="heures">Heures</option>
+                            <option value="jours">Jours</option>
+                            <option value="semaines">Semaines</option>
+                            <option value="mois">Mois</option>
+                        </select>
+
+                        <label>Date de début</label>
+
+                        <input type="date" name="start_date">
+
+                        <label>Date de fin</label>
+
+                        <input type="date" name="end_date">
+
+                    </div>
+
+                </div>
+
+                <div class="details-divider"></div>
+
+                <div class="details-column">
+
+                    <h2>Modalité</h2>
+
+                    <div class="form-fields">
+
+                        <label>Type de formation</label>
+
+                        <select name="modality" id="formation-modality">
+                            <option value="">Choisir une modalité</option>
+                            <option value="presentiel">Présentiel</option>
+                            <option value="en_ligne">En ligne</option>
+                            <option value="hybride">Hybride</option>
+                        </select>
+
+                        <div id="location-field">
+
+                            <label>Adresse de formation</label>
+
+                            <input
+                                type="text"
+                                name="location"
+                                placeholder="Ville, adresse...">
+
+                        </div>
+
+                        <div id="online-field">
+
+                            <label>Lien de formation</label>
+
+                            <input
+                                type="url"
+                                name="meeting_link"
+                                placeholder="https://...">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================= OVERVIEW ================= -->
+
+            <section class="details-card overview-card">
+
+                <div class="section-header">
+                    <h2>Présentation de la formation</h2>
+                </div>
+
+                <div class="form-fields">
+
+                    <label>Description détaillée</label>
+
+                    <textarea
+                        name="description"
+                        rows="6"
+                        placeholder="Décrivez votre formation, son contenu et son déroulement...">
+                    </textarea>
+
+                    <label>Objectifs pédagogiques</label>
+
+                    <textarea
+                        name="objectives"
+                        rows="4"
+                        placeholder="Quelles compétences les apprenants vont-ils acquérir ?">
+                    </textarea>
+
+                    <label>Prérequis</label>
+
+                    <textarea
+                        name="prerequisites"
+                        rows="3"
+                        placeholder="Quelles connaissances sont nécessaires avant de commencer ?">
+                    </textarea>
+
+                </div>
+
+            </section>
+
+            <!-- ================= PROGRAM ================= -->
+
+            <section class="details-card good-to-know-card">
+
+                <div class="section-header">
+                    <h2>Programme de formation</h2>
+                </div>
+
+                <p>
+                    Organisez votre formation en modules pour permettre
+                    aux apprenants de découvrir son contenu.
+                </p>
+
+                <div id="modules-container">
+
+                    <div class="module-item">
+
+                        <h3>Module 1</h3>
+
+                        <input
+                            type="text"
+                            name="module_titles[]"
+                            placeholder="Titre du module">
+
+                        <textarea
+                            name="module_descriptions[]"
+                            placeholder="Description du module...">
+                        </textarea>
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="add-question"
+                        id="add-module">
+                    + Ajouter un module
+                </button>
+
+            </section>
+
+            <!-- ================= USEFUL INFORMATION ================= -->
+
+            <section class="details-card good-to-know-card">
+
+                <div class="section-header">
+                    <h2>Informations complémentaires</h2>
+                </div>
+
+                <div class="form-fields">
+
+                    <label>Nombre maximum d'apprenants</label>
+
+                    <input
+                        type="number"
+                        name="capacity"
+                        placeholder="Ex : 20"
+                        min="1">
+
+                    <label>Attestation / Certificat</label>
+
+                    <select name="certificate">
+                        <option value="oui">Certificat délivré</option>
+                        <option value="non">Pas de certificat</option>
+                    </select>
+
+                    <label>Matériel nécessaire</label>
+
+                    <textarea
+                        name="equipment"
+                        placeholder="Ordinateur, logiciels, documents...">
+                    </textarea>
+
+                </div>
+
+            </section>
+
+            <!-- ================= PRICE ================= -->
+
+            <section class="details-card">
+
+                <div class="section-header">
+                    <h2>Tarification</h2>
+                </div>
+
+                <div class="form-fields">
+
+                    <label>Type de formation</label>
+
+                    <select name="price_type" id="price-type">
+                        <option value="free">Gratuite</option>
+                        <option value="paid">Payante</option>
+                    </select>
+
+                    <div id="price-field">
+
+                        <label>Prix de la formation (TND)</label>
+
+                        <input
+                            type="number"
+                            name="price"
+                            placeholder="Ex : 150"
+                            min="0"
+                            step="0.01">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </form>
+
+    </main>
+
+    <!-- ================= SAVE ================= -->
+
+    <button
+        type="submit"
+        form="formation-form"
+        class="save-button">
+        Enregistrer et continuer
+    </button>
+
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    // IMAGE COVER
+
+    const upload = document.getElementById("cover-upload");
+    const coverImage = document.getElementById("cover-image");
+
+    upload.addEventListener("change", function() {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("Veuillez sélectionner une image.");
+            return;
+        }
+
+        const imageURL = URL.createObjectURL(file);
+
+        coverImage.src = imageURL;
+
+    });
+
+    // FORMATION TITLE
+
+    const titleInput = document.getElementById("formation-title");
+    const sidebarTitle = document.getElementById("sidebar-title");
+
+    titleInput.addEventListener("input", function() {
+
+        sidebarTitle.textContent =
+            this.value.trim() || "Formation sans titre";
+
+    });
+
+    // DURATION
+
+    const durationInput = document.getElementById("formation-duration");
+    const sidebarDuration = document.getElementById("sidebar-duration");
+
+    durationInput.addEventListener("input", function() {
+
+        sidebarDuration.textContent =
+            this.value ? this.value + " heures" : "Durée non définie";
+
+    });
+
+    // MODALITY
+
+    const modality = document.getElementById("formation-modality");
+    const locationField = document.getElementById("location-field");
+    const onlineField = document.getElementById("online-field");
+
+    function updateModality() {
+
+        locationField.style.display =
+            modality.value === "en_ligne" ? "none" : "block";
+
+        onlineField.style.display =
+            modality.value === "presentiel" ? "none" : "block";
+
+    }
+
+    modality.addEventListener("change", updateModality);
+    updateModality();
+
+    // PRICE
+
+    const priceType = document.getElementById("price-type");
+    const priceField = document.getElementById("price-field");
+
+    function updatePrice() {
+
+        priceField.style.display =
+            priceType.value === "paid" ? "block" : "none";
+
+    }
+
+    priceType.addEventListener("change", updatePrice);
+    updatePrice();
+
+    // ADD MODULE
+
+    const addModule = document.getElementById("add-module");
+    const modulesContainer = document.getElementById("modules-container");
+
+    let moduleCount = 1;
+
+    addModule.addEventListener("click", function() {
+
+        moduleCount++;
+
+        const module = document.createElement("div");
+
+        module.className = "module-item";
+
+        module.innerHTML = `
+            <h3>Module ${moduleCount}</h3>
+
+            <input
+                type="text"
+                name="module_titles[]"
+                placeholder="Titre du module"
+                required>
+
+            <textarea
+                name="module_descriptions[]"
+                placeholder="Description du module...">
+            </textarea>
+
+            <button type="button" class="remove-module">
+                Supprimer ce module
+            </button>
+        `;
+
+        modulesContainer.appendChild(module);
+
+    });
+
+    modulesContainer.addEventListener("click", function(e) {
+
+        if (e.target.classList.contains("remove-module")) {
+
+            e.target.closest(".module-item").remove();
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

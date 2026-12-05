@@ -15,4 +15,9 @@ urlpatterns = [
         views.create_event,
         name="create_event"
     ),
+ path(
+    'manage/formations/create/',
+    views.formation_create,
+    name='formation_create'
+),
 ]
