@@ -7,67 +7,67 @@ from django.core.exceptions import ValidationError
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.db.models import Count
+from django.db.models import Count , Q
 from functools import wraps
 from .models import Profile
 from .models import Event, Formation, Registration, Enrollment
 from .forms import EventForm, FormationForm
 from django.utils import timezone
+import json
+from django.http import JsonResponse
+from django.views.decorators.http import require_POST
 
 
 # =========================
 # PAGE D'ACCUEIL
 # =========================
-def home(request):
-    evenements = [
-        {
-            "titre": "Conférence Tech & Innovation",
-            "categorie": "Technologie",
-            "date": "24 octobre 2026",
-            "lieu": "Tunis, Tunisie",
-            "prix": "Gratuit",
-            "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
-        },
-        {
-            "titre": "Atelier créatif",
-            "categorie": "Art & Culture",
-            "date": "28 octobre 2026",
-            "lieu": "Sousse, Tunisie",
-            "prix": "20 DT",
-            "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80",
-        },
-        {
-            "titre": "Rencontre des entrepreneurs",
-            "categorie": "Business",
-            "date": "2 novembre 2026",
-            "lieu": "Sfax, Tunisie",
-            "prix": "Gratuit",
-            "image": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80",
-        },
-    ]
 
+
+def home(request):
     recherche = request.GET.get("q", "").strip()
     lieu_recherche = request.GET.get("lieu", "").strip()
 
-    evenements = [
-        evenement
-        for evenement in evenements
-        if (
-            not recherche
-            or recherche.casefold() in evenement["titre"].casefold()
-            or recherche.casefold() in evenement["categorie"].casefold()
-            or recherche.casefold() in evenement["lieu"].casefold()
+    # Récupérer les événements
+    events = Event.objects.select_related("category").all()
+
+    # Récupérer les formations
+    formations = Formation.objects.select_related("category").all()
+
+    # Recherche dans les événements
+    if recherche:
+        events = events.filter(
+            Q(title__icontains=recherche) |
+            Q(description__icontains=recherche) |
+            Q(category__name__icontains=recherche)
         )
-        and (
-            not lieu_recherche
-            or lieu_recherche.casefold() in evenement["lieu"].casefold()
+
+        # Recherche dans les formations
+        formations = formations.filter(
+            Q(title__icontains=recherche) |
+            Q(description__icontains=recherche) |
+            Q(category__name__icontains=recherche)
         )
-    ]
+
+    # Filtrage par ville pour les deux
+    if lieu_recherche:
+        events = events.filter(
+            location__icontains=lieu_recherche
+        )
+
+        formations = formations.filter(
+            location__icontains=lieu_recherche
+        )
+
+    # Trier par date
+    events = events.order_by("date")
+    formations = formations.order_by("date")
 
     contexte = {
-        "evenements": evenements,
+        "evenements": events,
+        "formations": formations,
         "recherche": recherche,
         "lieu_recherche": lieu_recherche,
+        "has_searched": bool(recherche or lieu_recherche),
     }
 
     return render(request, "core/home.html", contexte)
@@ -652,3 +652,98 @@ def register_formation(request, formation_id):
 
     messages.success(request, "Inscription réussie !")
     return redirect("my_registrations")
+
+
+@require_POST
+def chatbot_api(request):
+    try:
+        data = json.loads(request.body)
+        question = data.get("message", "").strip().lower()
+
+        if not question:
+            return JsonResponse({
+                "reply": "Écris une question pour que je puisse t'aider 😊"
+            })
+
+        # Questions générales
+        if any(word in question for word in ["bonjour", "salut", "hello", "bonsoir"]):
+            reply = (
+                "Bonjour et bienvenue sur EventHub ! 😊 "
+                "Je peux t'aider à trouver des événements, "
+                "des formations ou à comprendre les inscriptions."
+            )
+
+        elif any(word in question for word in ["aide", "aider", "que faire", "fonctionnalité"]):
+            reply = (
+                "Je peux t'aider avec :<br>"
+                "• La recherche des événements<br>"
+                "• La recherche des formations<br>"
+                "• Les inscriptions<br>"
+                "• Ton profil et ton espace participant"
+            )
+
+        # Recherche d'événements dans PostgreSQL
+        elif any(word in question for word in ["événement", "evenement", "event"]):
+            events = Event.objects.all().order_by("date")[:5]
+
+            if events.exists():
+                reply = "Voici quelques événements disponibles :<br>"
+                for event in events:
+                    reply += (
+                        f"• <strong>{event.title}</strong>"
+                        f" — {event.date} — {event.location}<br>"
+                    )
+            else:
+                reply = "Aucun événement n'est disponible actuellement."
+
+        # Recherche de formations dans PostgreSQL
+        elif any(word in question for word in ["formation", "formations", "cours"]):
+            formations = Formation.objects.all().order_by("date")[:5]
+
+            if formations.exists():
+                reply = "Voici quelques formations disponibles :<br>"
+                for formation in formations:
+                    reply += (
+                        f"• <strong>{formation.title}</strong>"
+                        f" — {formation.date} — {formation.location}<br>"
+                    )
+            else:
+                reply = "Aucune formation n'est disponible actuellement."
+
+        # Informations sur les inscriptions
+        elif any(word in question for word in ["inscription", "inscrire", "inscrit"]):
+            if request.user.is_authenticated:
+                reply = (
+                    "Pour consulter tes inscriptions, "
+                    "rends-toi dans ton espace participant : "
+                    '<a href="/my-registrations/">Mes inscriptions</a>.'
+                )
+            else:
+                reply = (
+                    "Connecte-toi à ton compte pour consulter tes inscriptions."
+                )
+
+        # Profil
+        elif any(word in question for word in ["profil", "compte"]):
+            if request.user.is_authenticated:
+                reply = (
+                    'Tu peux consulter ton profil ici : '
+                    '<a href="/profile/">Mon profil</a>.'
+                )
+            else:
+                reply = "Connecte-toi pour accéder à ton profil."
+
+        else:
+            reply = (
+                "Je n'ai pas encore compris ta question. 😊 "
+                "Essaie de demander : « Quels événements sont disponibles ? » "
+                "ou « Quelles formations sont proposées ? »"
+            )
+
+        return JsonResponse({"reply": reply})
+
+    except (ValueError, TypeError):
+        return JsonResponse(
+            {"reply": "Je n'ai pas pu comprendre ta demande."},
+            status=400
+        )

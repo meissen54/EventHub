@@ -15,7 +15,7 @@ urlpatterns = [
     views.event_detail,
     name="event_detail"
 ),
-
+path("chatbot/", views.chatbot_api, name="chatbot_api"),
   # Dashboard
     path("dashboard/", views.dashboard, name="dashboard"),
 

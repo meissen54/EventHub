@@ -1,662 +1,1008 @@
 {% load static %}
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EventHub — Trouvez votre communauté</title>
-    <meta name="description" content="Découvrez des événements, rejoignez des communautés et partagez vos passions avec EventHub.">
-    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
-</head>
-<body>
+    <meta
+      name="description"
+      content="Découvrez des événements, rejoignez des communautés et partagez vos passions avec EventHub."
+    />
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}" />
+  </head>
+  <body>
+    <!-- CHATBOT EVENTHUB -->
+    <div id="chatbot-container">
+      <button id="chatbot-toggle" type="button">💬</button>
+
+      <div id="chatbot-window">
+        <div class="chatbot-header">
+          <div>
+            <strong>Assistant EventHub</strong>
+            <small>Je suis là pour vous aider 😊</small>
+          </div>
+          <button id="chatbot-close" type="button">×</button>
+        </div>
+
+        <div id="chatbot-messages">
+          <div class="bot-message">
+            Bonjour ! Bienvenue sur EventHub 👋
+            <br />
+            Comment puis-je vous aider ?
+          </div>
+        </div>
+
+        <div class="chatbot-suggestions">
+          <button
+            type="button"
+            data-message="Quels événements sont disponibles ?"
+          >
+            Événements
+          </button>
+          <button
+            type="button"
+            data-message="Quelles formations sont disponibles ?"
+          >
+            Formations
+          </button>
+          <button
+            type="button"
+            data-message="Comment consulter mes inscriptions ?"
+          >
+            Inscriptions
+          </button>
+        </div>
+
+        <form id="chatbot-form">
+          {% csrf_token %}
+          <input
+            type="text"
+            id="chatbot-input"
+            placeholder="Écrivez votre question..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit">➤</button>
+        </form>
+      </div>
+    </div>
+
+    <style>
+      #chatbot-container {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        z-index: 9999;
+        font-family: Arial, sans-serif;
+      }
+
+      #chatbot-toggle {
+        width: 60px;
+        height: 60px;
+        border: none;
+        border-radius: 50%;
+        background: #263248;
+        color: white;
+        font-size: 27px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      #chatbot-window {
+        display: none;
+        position: absolute;
+        bottom: 75px;
+        right: 0;
+        width: 340px;
+        height: 470px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        flex-direction: column;
+      }
+
+      .chatbot-header {
+        background: #263248;
+        color: white;
+        padding: 17px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .chatbot-header small {
+        display: block;
+        margin-top: 5px;
+        color: #dce3ee;
+      }
+
+      #chatbot-close {
+        background: none;
+        color: white;
+        border: none;
+        font-size: 25px;
+        cursor: pointer;
+      }
+
+      #chatbot-messages {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        background: #f5f6fa;
+      }
+
+      .bot-message,
+      .user-message {
+        padding: 11px 13px;
+        margin-bottom: 12px;
+        border-radius: 12px;
+        font-size: 14px;
+        line-height: 1.6;
+        max-width: 90%;
+        overflow-wrap: anywhere;
+      }
+
+      .bot-message {
+        background: white;
+        color: #263248;
+        margin-right: auto;
+      }
+
+      .user-message {
+        background: #263248;
+        color: white;
+        margin-left: auto;
+      }
+
+      .chatbot-suggestions {
+        display: flex;
+        gap: 5px;
+        padding: 8px;
+        overflow-x: auto;
+      }
+
+      .chatbot-suggestions button {
+        white-space: nowrap;
+        border: 1px solid #263248;
+        color: #263248;
+        background: white;
+        padding: 7px 9px;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 11px;
+      }
+
+      #chatbot-form {
+        display: flex;
+        padding: 10px;
+        border-top: 1px solid #eee;
+        gap: 8px;
+      }
+
+      #chatbot-input {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid #ddd;
+        border-radius: 20px;
+        padding: 10px;
+        outline: none;
+      }
+
+      #chatbot-form button {
+        background: #263248;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        cursor: pointer;
+      }
+
+      @media (max-width: 420px) {
+        #chatbot-window {
+          width: calc(100vw - 30px);
+          right: -10px;
+        }
+      }
+    </style>
+
+    <script>
+      const chatbotToggle = document.getElementById("chatbot-toggle");
+      const chatbotWindow = document.getElementById("chatbot-window");
+      const chatbotClose = document.getElementById("chatbot-close");
+      const chatbotForm = document.getElementById("chatbot-form");
+      const chatbotInput = document.getElementById("chatbot-input");
+      const chatbotMessages = document.getElementById("chatbot-messages");
+
+      chatbotToggle.addEventListener("click", () => {
+        chatbotWindow.style.display = "flex";
+      });
+
+      chatbotClose.addEventListener("click", () => {
+        chatbotWindow.style.display = "none";
+      });
+
+      function addMessage(message, sender, isHtml = false) {
+        const div = document.createElement("div");
+        div.className = sender === "user" ? "user-message" : "bot-message";
+
+        if (isHtml && sender === "bot") {
+          div.innerHTML = message;
+        } else {
+          div.textContent = message;
+        }
+
+        chatbotMessages.appendChild(div);
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+      }
+
+      function getCookie(name) {
+        const cookies = document.cookie.split(";");
+
+        for (let cookie of cookies) {
+          cookie = cookie.trim();
+
+          if (cookie.startsWith(name + "=")) {
+            return decodeURIComponent(cookie.substring(name.length + 1));
+          }
+        }
+
+        return null;
+      }
+
+      async function sendMessage(message) {
+        if (!message.trim()) return;
+
+        addMessage(message, "user");
+
+        try {
+          const response = await fetch("{% url 'chatbot_api' %}", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": getCookie("csrftoken"),
+            },
+            body: JSON.stringify({ message: message }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error("Erreur du serveur");
+          }
+
+          addMessage(data.reply, "bot", true);
+        } catch (error) {
+          addMessage(
+            "Désolé, une erreur est survenue. Réessaie plus tard.",
+            "bot",
+          );
+        }
+      }
+
+      chatbotForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const message = chatbotInput.value.trim();
+
+        if (!message) return;
+
+        chatbotInput.value = "";
+        sendMessage(message);
+      });
+
+      document
+        .querySelectorAll(".chatbot-suggestions button")
+        .forEach((button) => {
+          button.addEventListener("click", () => {
+            sendMessage(button.dataset.message);
+          });
+        });
+    </script>
+    <!-- FIN CHATBOT EVENTHUB -->
 
     <!-- ÉLÉMENTS FLOTTANTS D'ARRIÈRE-PLAN -->
     <div class="floating-bg-container" aria-hidden="true">
-        <div class="floating-orb orb-1"></div>
-        <div class="floating-orb orb-2"></div>
-        <div class="floating-orb orb-3"></div>
-        <div class="floating-orb orb-4"></div>
-        <div class="floating-orb orb-5"></div>
-        
-        <!-- CIEL ÉTOILÉ ABONDANT (30 ÉTOILES) -->
-        <div class="floating-star star-1">✦</div>
-        <div class="floating-star star-2">✨</div>
-        <div class="floating-star star-3">⭐</div>
-        <div class="floating-star star-4">✦</div>
-        <div class="floating-star star-5">✨</div>
-        <div class="floating-star star-6">⭐</div>
-        <div class="floating-star star-7">✦</div>
-        <div class="floating-star star-8">✨</div>
-        <div class="floating-star star-9">⭐</div>
-        <div class="floating-star star-10">✦</div>
-        <div class="floating-star star-11">✨</div>
-        <div class="floating-star star-12">⭐</div>
-        <div class="floating-star star-13">✦</div>
-        <div class="floating-star star-14">✨</div>
-        <div class="floating-star star-15">⭐</div>
-        <div class="floating-star star-16">✦</div>
-        <div class="floating-star star-17">✨</div>
-        <div class="floating-star star-18">⭐</div>
-        <div class="floating-star star-19">✦</div>
-        <div class="floating-star star-20">✨</div>
-        <div class="floating-star star-21">⭐</div>
-        <div class="floating-star star-22">✦</div>
-        <div class="floating-star star-23">✨</div>
-        <div class="floating-star star-24">⭐</div>
-        <div class="floating-star star-25">✦</div>
-        <div class="floating-star star-26">✨</div>
-        <div class="floating-star star-27">⭐</div>
-        <div class="floating-star star-28">✦</div>
-        <div class="floating-star star-29">✨</div>
-        <div class="floating-star star-30">⭐</div>
+      <div class="floating-orb orb-1"></div>
+      <div class="floating-orb orb-2"></div>
+      <div class="floating-orb orb-3"></div>
+      <div class="floating-orb orb-4"></div>
+      <div class="floating-orb orb-5"></div>
+
+      <!-- CIEL ÉTOILÉ ABONDANT (30 ÉTOILES) -->
+      <div class="floating-star star-1">✦</div>
+      <div class="floating-star star-2">✨</div>
+      <div class="floating-star star-3">⭐</div>
+      <div class="floating-star star-4">✦</div>
+      <div class="floating-star star-5">✨</div>
+      <div class="floating-star star-6">⭐</div>
+      <div class="floating-star star-7">✦</div>
+      <div class="floating-star star-8">✨</div>
+      <div class="floating-star star-9">⭐</div>
+      <div class="floating-star star-10">✦</div>
+      <div class="floating-star star-11">✨</div>
+      <div class="floating-star star-12">⭐</div>
+      <div class="floating-star star-13">✦</div>
+      <div class="floating-star star-14">✨</div>
+      <div class="floating-star star-15">⭐</div>
+      <div class="floating-star star-16">✦</div>
+      <div class="floating-star star-17">✨</div>
+      <div class="floating-star star-18">⭐</div>
+      <div class="floating-star star-19">✦</div>
+      <div class="floating-star star-20">✨</div>
+      <div class="floating-star star-21">⭐</div>
+      <div class="floating-star star-22">✦</div>
+      <div class="floating-star star-23">✨</div>
+      <div class="floating-star star-24">⭐</div>
+      <div class="floating-star star-25">✦</div>
+      <div class="floating-star star-26">✨</div>
+      <div class="floating-star star-27">⭐</div>
+      <div class="floating-star star-28">✦</div>
+      <div class="floating-star star-29">✨</div>
+      <div class="floating-star star-30">⭐</div>
     </div>
 
     <!-- NAVIGATION -->
-    
-<!-- NAVIGATION -->
-<header class="navbar">
-    <a href="{% url 'home' %}" class="logo" aria-label="EventHub, accueil">
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+      <a href="{% url 'home' %}" class="logo" aria-label="EventHub, accueil">
         <span class="logo-symbol">e</span>
         <span>Event<span class="logo-accent">Hub</span></span>
-    </a>
+      </a>
 
-    <form class="search-bar" action="{% url 'home' %}" method="get">
+      <form class="search-bar" action="{% url 'home' %}" method="get">
         <label class="search-field">
-            <span class="sr-only">Que recherchez-vous ?</span>
-            <span class="search-icon">⌕</span>
-            <input type="search" name="q"
-                   placeholder="Événements, activités, centres d'intérêt..."
-                   value="{{ recherche }}">
+          <span class="sr-only">Que recherchez-vous ?</span>
+          <span class="search-icon">⌕</span>
+          <input
+            type="search"
+            name="q"
+            placeholder="Événements, activités, centres d'intérêt..."
+            value="{{ recherche }}"
+          />
         </label>
 
         <span class="search-divider"></span>
 
         <label class="search-field location-field">
-            <span class="search-icon">⌖</span>
-            <span class="sr-only">Ville</span>
-            <input type="text" name="lieu"
-                   placeholder="Ville, ex. Tunis"
-                   value="{{ lieu_recherche }}">
+          <span class="search-icon">⌖</span>
+          <span class="sr-only">Ville</span>
+          <input
+            type="text"
+            name="lieu"
+            placeholder="Ville, ex. Tunis"
+            value="{{ lieu_recherche }}"
+          />
         </label>
 
         <button class="search-button" type="submit" aria-label="Rechercher">
-            <span>⌕</span>
-            <span class="search-button-text">Rechercher</span>
+          <span>⌕</span>
+          <span class="search-button-text">Rechercher</span>
         </button>
-    </form>
+      </form>
 
-    <nav class="nav-links" aria-label="Navigation principale">
+      <nav class="nav-links" aria-label="Navigation principale">
         <a href="#organisateur">Organiser un événement</a>
         <a href="{% url 'login' %}" class="login-link">Se connecter</a>
         <a href="{% url 'signup' %}" class="signup-button">S'inscrire</a>
-    </nav>
-</header>
-
+      </nav>
+    </header>
 
     <main>
+      <!-- HERO : QUATRE IMAGES AUX FORMES ASYMÉTRIQUES -->
+      <section class="meetup-hero">
+        <!-- Image en haut à gauche -->
+        <div class="hero-image image-top-left hero-sticker-image">
+          <img
+            src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=85"
+            alt="Un groupe d'amis qui partage une activité"
+          />
 
-        <!-- HERO : QUATRE IMAGES AUX FORMES ASYMÉTRIQUES -->
-        <section class="meetup-hero">
+          <span class="hero-image-label label-purple">
+            <span aria-hidden="true">⌖</span>Voyage
+          </span>
 
-            <!-- Image en haut à gauche -->
-            <div class="hero-image image-top-left hero-sticker-image">
-                <img
-                    src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=85"
-                    alt="Un groupe d'amis qui partage une activité">
+          <span class="hero-sparkle sparkle-left" aria-hidden="true">✳</span>
+        </div>
 
-                <span class="hero-image-label label-purple">
-                    <span aria-hidden="true">⌖</span>Voyage
-                </span>
+        <!-- Image en haut à droite -->
+        <div class="hero-image image-top-right hero-sticker-image">
+          <img
+            src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=85"
+            alt="Des personnes réunies lors d'un événement"
+          />
 
-                <span class="hero-sparkle sparkle-left" aria-hidden="true">✳</span>
-            </div>
+          <span class="hero-image-label label-pink"> en plein air </span>
 
-            <!-- Image en haut à droite -->
-            <div class="hero-image image-top-right hero-sticker-image">
-                <img
-                    src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=85"
-                    alt="Des personnes réunies lors d'un événement">
+          <span class="hero-sparkle sparkle-right" aria-hidden="true">〰</span>
+        </div>
 
-                <span class="hero-image-label label-pink">
-                    en plein air
-                </span>
+        <!-- Texte central -->
+        <div class="meetup-hero-content">
+          <span class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            RENCONTREZ · PARTAGEZ · VIVEZ
+          </span>
 
-                <span class="hero-sparkle sparkle-right" aria-hidden="true">〰</span>
-            </div>
+          <h1>
+            La plateforme des
+            <span class="hero-word">
+              personnes
+              <img
+                class="word-icon people-icon"
+                src="https://secure.meetupstatic.com/next/images/complex-icons/branded/people-1-2.webp?w=64"
+                alt=""
+              />
+            </span>
+            Où les
+            <span class="hero-word">
+              centres d'intérêt
+              <img
+                class="word-icon ball-icon"
+                src="https://secure.meetupstatic.com/next/images/complex-icons/branded/ball.webp?w=64"
+                alt=""
+              />
+            </span>
+            deviennent des
+            <span class="hero-word">
+              amitiés
+              <img
+                class="word-icon heart-icon"
+                src="https://secure.meetupstatic.com/next/images/complex-icons/branded/heart.webp?w=64"
+                alt=""
+              />
+            </span>
+          </h1>
 
-            <!-- Texte central -->
-            <div class="meetup-hero-content">
+          <p>
+            Découvrez des activités près de chez vous, explorez vos passions et
+            rencontrez des personnes qui aiment les mêmes choses que vous.
+          </p>
 
-                <span class="eyebrow">
-                    <span class="eyebrow-dot"></span>
-                    RENCONTREZ · PARTAGEZ · VIVEZ
-                </span>
+          <a href="#evenements" class="hero-discover-button">
+            Découvrir les événements
+            <span aria-hidden="true">→</span>
+          </a>
 
-                <h1>
-                    La plateforme des
-                    <span class="hero-word">
-                        personnes
-                        <img
-                            class="word-icon people-icon"
-                            src="https://secure.meetupstatic.com/next/images/complex-icons/branded/people-1-2.webp?w=64"
-                            alt="">
-                    </span>
-                    Où les
-                    <span class="hero-word">
-                        centres d'intérêt
-                        <img
-                            class="word-icon ball-icon"
-                            src="https://secure.meetupstatic.com/next/images/complex-icons/branded/ball.webp?w=64"
-                            alt="">
-                    </span>
-                    deviennent des
-                    <span class="hero-word">
-                        amitiés
-                        <img
-                            class="word-icon heart-icon"
-                            src="https://secure.meetupstatic.com/next/images/complex-icons/branded/heart.webp?w=64"
-                            alt="">
-                    </span>
-                </h1>
+          <div class="hero-trust">
+            <span class="trust-icon">♡</span>
+            <span>Des passions communes. De vraies rencontres.</span>
+          </div>
+        </div>
 
-                <p>
-                    Découvrez des activités près de chez vous, explorez vos passions
-                    et rencontrez des personnes qui aiment les mêmes choses que vous.
-                </p>
+        <!-- Image en bas à gauche -->
+        <div class="hero-image image-bottom-left hero-sticker-image">
+          <img
+            src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=85"
+            alt="Des amis qui partagent un repas"
+            loading="lazy"
+          />
 
-                <a href="#evenements" class="hero-discover-button">
-                    Découvrir les événements
-                    <span aria-hidden="true">→</span>
-                </a>
+          <span class="hero-image-label label-pink"> activitées sociales </span>
 
-                <div class="hero-trust">
-                    <span class="trust-icon">♡</span>
-                    <span>Des passions communes. De vraies rencontres.</span>
-                </div>
+          <span class="hero-sparkle sparkle-music" aria-hidden="true">♫</span>
+        </div>
 
-            </div>
+        <!-- Image en bas à droite -->
+        <div class="hero-image image-bottom-right hero-sticker-image">
+          <img
+            src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=600&q=85"
+            alt="Des participants à un événement"
+            loading="lazy"
+          />
 
-            <!-- Image en bas à gauche -->
-            <div class="hero-image image-bottom-left hero-sticker-image">
-                <img
-                    src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=85"
-                    alt="Des amis qui partagent un repas"
-                    loading="lazy">
+          <span class="hero-image-label label-yellow">
+            <span aria-hidden="true">♧</span> technologie
+          </span>
 
-                <span class="hero-image-label label-pink">
-                    activitées sociales
-                </span>
+          <span class="hero-sparkle sparkle-bottom" aria-hidden="true">〰</span>
+        </div>
 
-                <span class="hero-sparkle sparkle-music" aria-hidden="true">♫</span>
-            </div>
+        <!-- Décorations -->
+        <span
+          class="hero-decoration hero-decoration-one"
+          aria-hidden="true"
+        ></span>
+        <span
+          class="hero-decoration hero-decoration-two"
+          aria-hidden="true"
+        ></span>
+      </section>
 
-            <!-- Image en bas à droite -->
-            <div class="hero-image image-bottom-right hero-sticker-image">
-                <img
-                    src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=600&q=85"
-                    alt="Des participants à un événement"
-                    loading="lazy">
-
-                <span class="hero-image-label label-yellow">
-                    <span aria-hidden="true">♧</span> technologie
-                </span>
-
-                <span class="hero-sparkle sparkle-bottom" aria-hidden="true">〰</span>
-            </div>
-
-            <!-- Décorations -->
-            <span class="hero-decoration hero-decoration-one" aria-hidden="true"></span>
-            <span class="hero-decoration hero-decoration-two" aria-hidden="true"></span>
-
-        </section>
-
-        <!-- =========================
+      <!-- =========================
              ÉVÉNEMENTS
         ========================== -->
-        <section class="events-section" id="evenements">
+      <section class="events-section" id="evenements">
+        <div class="section-heading events-heading">
+          <div>
+            <span class="eyebrow">FAITES LE PREMIER PAS</span>
 
-            <div class="section-heading events-heading">
-                <div>
-                    <span class="eyebrow">FAITES LE PREMIER PAS</span>
+            <h2>
+              {% if recherche or lieu_recherche %} Les événements qui vous
+              correspondent {% else %} Des événements à découvrir {% endif %}
+            </h2>
 
-                    <h2>
-                        {% if recherche or lieu_recherche %}
-                            Les événements qui vous correspondent
-                        {% else %}
-                            Des événements à découvrir
-                        {% endif %}
-                    </h2>
+            <p>Trouvez votre prochaine activité et partagez un bon moment.</p>
+          </div>
 
-                    <p>
-                        Trouvez votre prochaine activité et partagez un bon moment.
-                    </p>
-                </div>
+          <a href="{% url 'events' %}" class="text-link">
+            Explorer <span aria-hidden="true">→</span>
+          </a>
+        </div>
 
-               <a href="{% url 'events' %}" class="text-link">
-                    Explorer <span aria-hidden="true">→</span>
+        {% if recherche or lieu_recherche %}
+        <div class="search-summary">
+          Résultats {% if recherche %} pour « {{ recherche }} »{% endif %} {% if
+          lieu_recherche %} à « {{ lieu_recherche }} »{% endif %}
+
+          <a href="{% url 'home' %}">Effacer les filtres</a>
+        </div>
+        {% if evenements %}
+
+        <div class="events-grid">
+          {% for evenement in evenements %}
+
+          <article class="event-card">
+            <a href="#organisateur" class="event-image">
+              <img
+                src="{{ evenement.image }}"
+                alt="{{ evenement.titre }}"
+                loading="lazy"
+              />
+
+              <span class="event-category"> {{ evenement.categorie }} </span>
+            </a>
+
+            <div class="event-body">
+              <p class="event-date">
+                <span aria-hidden="true">◷</span>
+                {{ evenement.date }}
+              </p>
+
+              <h3>
+                <a href="#organisateur"> {{ evenement.titre }} </a>
+              </h3>
+
+              <p class="event-location">
+                <span aria-hidden="true">⌖</span>
+                {{ evenement.lieu }}
+              </p>
+
+              <div class="event-footer">
+                <span class="event-price"> {{ evenement.prix }} </span>
+
+                <a href="#organisateur" class="event-link">
+                  Découvrir
+                  <span aria-hidden="true">→</span>
                 </a>
+              </div>
             </div>
+          </article>
 
-            {% if recherche or lieu_recherche %}
-                <div class="search-summary">
-                    Résultats
-                    {% if recherche %} pour « {{ recherche }} »{% endif %}
-                    {% if lieu_recherche %} à « {{ lieu_recherche }} »{% endif %}
+          {% endfor %}
+        </div>
 
-                    <a href="{% url 'home' %}">Effacer les filtres</a>
-                </div>
-            {% endif %}
+        {% else %}
 
-            {% if evenements %}
+        <div class="empty-state">
+          <span class="empty-icon">⌕</span>
 
-                <div class="events-grid">
+          <h3>Aucun événement trouvé</h3>
 
-                    {% for evenement in evenements %}
+          <p>
+            Essayez un autre mot-clé ou une autre ville pour découvrir de
+            nouvelles activités.
+          </p>
 
-                        <article class="event-card">
+          <a href="{% url 'home' %}" class="primary-button">
+            Voir tous les événements
+          </a>
+        </div>
 
-                            <a href="#organisateur" class="event-image">
-                                <img
-                                    src="{{ evenement.image }}"
-                                    alt="{{ evenement.titre }}"
-                                    loading="lazy">
+        {% endif %}
+      </section>
 
-                                <span class="event-category">
-                                    {{ evenement.categorie }}
-                                </span>
-                            </a>
-
-                            <div class="event-body">
-
-                                <p class="event-date">
-                                    <span aria-hidden="true">◷</span>
-                                    {{ evenement.date }}
-                                </p>
-
-                                <h3>
-                                    <a href="#organisateur">
-                                        {{ evenement.titre }}
-                                    </a>
-                                </h3>
-
-                                <p class="event-location">
-                                    <span aria-hidden="true">⌖</span>
-                                    {{ evenement.lieu }}
-                                </p>
-
-                                <div class="event-footer">
-
-                                    <span class="event-price">
-                                        {{ evenement.prix }}
-                                    </span>
-
-                                    <a href="#organisateur" class="event-link">
-                                        Découvrir
-                                        <span aria-hidden="true">→</span>
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-                    {% endfor %}
-
-                </div>
-
-            {% else %}
-
-                <div class="empty-state">
-
-                    <span class="empty-icon">⌕</span>
-
-                    <h3>Aucun événement trouvé</h3>
-
-                    <p>
-                        Essayez un autre mot-clé ou une autre ville pour découvrir
-                        de nouvelles activités.
-                    </p>
-
-                    <a href="{% url 'home' %}" class="primary-button">
-                        Voir tous les événements
-                    </a>
-
-                </div>
-
-            {% endif %}
-
-        </section>
-
-        <!-- =========================
+      <!-- =========================
              SECTION REJOINDRE EVENTHUB
         ========================== -->
-        <section class="join-banner-section">
-            <div class="join-banner-badge">
-                <span>💥 RENCONTREZ DE NOUVELLES PERSONNES !</span>
-            </div>
+      <section class="join-banner-section">
+        <div class="join-banner-badge">
+          <span>💥 RENCONTREZ DE NOUVELLES PERSONNES !</span>
+        </div>
 
-            <div class="join-banner-card">
-                <div class="banner-bg-shape shape-left" aria-hidden="true"></div>
-                <div class="banner-bg-shape shape-right" aria-hidden="true"></div>
+        <div class="join-banner-card">
+          <div class="banner-bg-shape shape-left" aria-hidden="true"></div>
+          <div class="banner-bg-shape shape-right" aria-hidden="true"></div>
 
-                <div class="banner-avatar avatar-1">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Membre 1">
-                </div>
-                <div class="banner-icon icon-teal" aria-hidden="true">
-                    <span>⊕</span>
-                </div>
+          <div class="banner-avatar avatar-1">
+            <img
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+              alt="Membre 1"
+            />
+          </div>
+          <div class="banner-icon icon-teal" aria-hidden="true">
+            <span>⊕</span>
+          </div>
 
-                <div class="banner-avatar avatar-2">
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Membre 2">
-                </div>
-                <div class="banner-icon icon-music" aria-hidden="true">
-                    <span>♫</span>
-                </div>
-                <div class="banner-icon icon-cross" aria-hidden="true">
-                    <span>⊹</span>
-                </div>
+          <div class="banner-avatar avatar-2">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
+              alt="Membre 2"
+            />
+          </div>
+          <div class="banner-icon icon-music" aria-hidden="true">
+            <span>♫</span>
+          </div>
+          <div class="banner-icon icon-cross" aria-hidden="true">
+            <span>⊹</span>
+          </div>
 
-                <div class="banner-avatar avatar-3">
-                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80" alt="Membre 3">
-                </div>
+          <div class="banner-avatar avatar-3">
+            <img
+              src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80"
+              alt="Membre 3"
+            />
+          </div>
 
-                <div class="join-banner-content">
-                    <h2>Rejoindre EventHub</h2>
-                    <p>
-                        Les gens utilisent EventHub pour rencontrer de nouvelles personnes,
-                        apprendre de nouvelles choses, trouver du soutien, sortir de leur zone de confort
-                        et poursuivre leurs passions, ensemble. L'abonnement est gratuit.
-                    </p>
-                    <a href="{% url 'signup' %}" class="join-submit-button">
-                    Inscrivez-vous gratuitement
-                    </a>
-                </div>
-            </div>
-        </section>
+          <div class="join-banner-content">
+            <h2>Rejoindre EventHub</h2>
+            <p>
+              Les gens utilisent EventHub pour rencontrer de nouvelles
+              personnes, apprendre de nouvelles choses, trouver du soutien,
+              sortir de leur zone de confort et poursuivre leurs passions,
+              ensemble. L'abonnement est gratuit.
+            </p>
+            <a href="{% url 'signup' %}" class="join-submit-button">
+              Inscrivez-vous gratuitement
+            </a>
+          </div>
+        </div>
+      </section>
 
-        <!-- =========================
+      <!-- =========================
              CATÉGORIES POPULAIRES
         ========================== -->
-        <section class="passion-section" id="categories">
+      <section class="passion-section" id="categories">
+        <div class="passion-container">
+          <div class="passion-header">
+            <h2>Découvrir les catégories les plus populaires</h2>
+          </div>
 
-            <div class="passion-container">
+          <div class="passion-carousel" aria-label="Catégories populaires">
+            <a
+              href="{% url 'home' %}?q=Voyage"
+              class="passion-card passion-green"
+            >
+              <span class="passion-card-title">
+                Voyage et activités de plein air
+              </span>
 
-                <div class="passion-header">
-                    <h2>Découvrir les catégories les plus populaires</h2>
-                </div>
+              <span class="passion-arrow" aria-hidden="true">↗</span>
+              <span class="passion-illustration" aria-hidden="true">🌲</span>
+            </a>
 
-                <div class="passion-carousel" aria-label="Catégories populaires">
+            <a
+              href="{% url 'home' %}?q=Social"
+              class="passion-card passion-orange passion-offset"
+            >
+              <span class="passion-card-title">Activités sociales</span>
+              <span class="passion-arrow" aria-hidden="true">↗</span>
+              <span class="passion-illustration" aria-hidden="true">🎉</span>
+            </a>
 
-                    <a href="{% url 'home' %}?q=Voyage"
-                       class="passion-card passion-green">
+            <a
+              href="{% url 'home' %}?q=Loisirs"
+              class="passion-card passion-blue"
+            >
+              <span class="passion-card-title">Loisirs et passions</span>
+              <span class="passion-arrow" aria-hidden="true">↗</span>
+              <span class="passion-illustration" aria-hidden="true">🎨</span>
+            </a>
 
-                        <span class="passion-card-title">
-                            Voyage et activités de plein air
-                        </span>
+            <a
+              href="{% url 'home' %}?q=Sport"
+              class="passion-card passion-orange passion-offset"
+            >
+              <span class="passion-card-title">Sports et remise en forme</span>
+              <span class="passion-arrow" aria-hidden="true">↗</span>
+              <span class="passion-illustration" aria-hidden="true">⚽</span>
+            </a>
 
-                        <span class="passion-arrow" aria-hidden="true">↗</span>
-                        <span class="passion-illustration" aria-hidden="true">🌲</span>
+            <a
+              href="{% url 'home' %}?q=Santé"
+              class="passion-card passion-purple"
+            >
+              <span class="passion-card-title">Santé et bien-être</span>
+              <span class="passion-arrow" aria-hidden="true">↗</span>
+              <span class="passion-illustration" aria-hidden="true">🧠</span>
+            </a>
 
-                    </a>
+            <a
+              href="{% url 'home' %}?q=Technologie"
+              class="passion-card passion-blue passion-offset"
+            >
+              <span class="passion-card-title">Technologie</span>
+              <span class="passion-arrow" aria-hidden="true">↗</span>
+              <span class="passion-illustration" aria-hidden="true">💻</span>
+            </a>
 
-                    <a href="{% url 'home' %}?q=Social"
-                       class="passion-card passion-orange passion-offset">
+            <a
+              href="{% url 'home' %}?q=Art"
+              class="passion-card passion-purple"
+            >
+              <span class="passion-card-title">Arts et culture</span>
+              <span class="passion-arrow" aria-hidden="true">↗</span>
+              <span class="passion-illustration" aria-hidden="true">🖌️</span>
+            </a>
 
-                        <span class="passion-card-title">Activités sociales</span>
-                        <span class="passion-arrow" aria-hidden="true">↗</span>
-                        <span class="passion-illustration" aria-hidden="true">🎉</span>
+            <a
+              href="{% url 'home' %}?q=Jeux"
+              class="passion-card passion-orange passion-offset"
+            >
+              <span class="passion-card-title">Jeux</span>
+              <span class="passion-arrow" aria-hidden="true">↗</span>
+              <span class="passion-illustration" aria-hidden="true">🎲</span>
+            </a>
 
-                    </a>
+            <a
+              href="{% url 'home' %}?q=Business"
+              class="passion-card passion-green"
+            >
+              <span class="passion-card-title">Carrière et affaires</span>
+              <span class="passion-arrow" aria-hidden="true">↗</span>
+              <span class="passion-illustration" aria-hidden="true">💼</span>
+            </a>
 
-                    <a href="{% url 'home' %}?q=Loisirs"
-                       class="passion-card passion-blue">
+            <a
+              href="{% url 'home' %}?q=Science"
+              class="passion-card passion-blue passion-offset"
+            >
+              <span class="passion-card-title">Science et éducation</span>
+              <span class="passion-arrow" aria-hidden="true">↗</span>
+              <span class="passion-illustration" aria-hidden="true">🔬</span>
+            </a>
+          </div>
 
-                        <span class="passion-card-title">Loisirs et passions</span>
-                        <span class="passion-arrow" aria-hidden="true">↗</span>
-                        <span class="passion-illustration" aria-hidden="true">🎨</span>
+          <div class="passion-footer">
+            <a href="#evenements" class="passion-button">
+              Découvrir les événements
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
 
-                    </a>
-
-                    <a href="{% url 'home' %}?q=Sport"
-                       class="passion-card passion-orange passion-offset">
-
-                        <span class="passion-card-title">Sports et remise en forme</span>
-                        <span class="passion-arrow" aria-hidden="true">↗</span>
-                        <span class="passion-illustration" aria-hidden="true">⚽</span>
-
-                    </a>
-
-                    <a href="{% url 'home' %}?q=Santé"
-                       class="passion-card passion-purple">
-
-                        <span class="passion-card-title">Santé et bien-être</span>
-                        <span class="passion-arrow" aria-hidden="true">↗</span>
-                        <span class="passion-illustration" aria-hidden="true">🧠</span>
-
-                    </a>
-
-                    <a href="{% url 'home' %}?q=Technologie"
-                       class="passion-card passion-blue passion-offset">
-
-                        <span class="passion-card-title">Technologie</span>
-                        <span class="passion-arrow" aria-hidden="true">↗</span>
-                        <span class="passion-illustration" aria-hidden="true">💻</span>
-
-                    </a>
-
-                    <a href="{% url 'home' %}?q=Art"
-                       class="passion-card passion-purple">
-
-                        <span class="passion-card-title">Arts et culture</span>
-                        <span class="passion-arrow" aria-hidden="true">↗</span>
-                        <span class="passion-illustration" aria-hidden="true">🖌️</span>
-
-                    </a>
-
-                    <a href="{% url 'home' %}?q=Jeux"
-                       class="passion-card passion-orange passion-offset">
-
-                        <span class="passion-card-title">Jeux</span>
-                        <span class="passion-arrow" aria-hidden="true">↗</span>
-                        <span class="passion-illustration" aria-hidden="true">🎲</span>
-
-                    </a>
-
-                    <a href="{% url 'home' %}?q=Business"
-                       class="passion-card passion-green">
-
-                        <span class="passion-card-title">Carrière et affaires</span>
-                        <span class="passion-arrow" aria-hidden="true">↗</span>
-                        <span class="passion-illustration" aria-hidden="true">💼</span>
-
-                    </a>
-
-                    <a href="{% url 'home' %}?q=Science"
-                       class="passion-card passion-blue passion-offset">
-
-                        <span class="passion-card-title">Science et éducation</span>
-                        <span class="passion-arrow" aria-hidden="true">↗</span>
-                        <span class="passion-illustration" aria-hidden="true">🔬</span>
-
-                    </a>
-
-                </div>
-
-                <div class="passion-footer">
-                    <a href="#evenements" class="passion-button">
-                        Découvrir les événements
-                        <span aria-hidden="true">→</span>
-                    </a>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- =========================
+      <!-- =========================
              FONCTIONNEMENT DE EVENTHUB
         ========================== -->
-        <section class="how-it-works-section" id="fonctionnement">
+      <section class="how-it-works-section" id="fonctionnement">
+        <h2 class="how-it-works-title">Fonctionnement de EventHub</h2>
 
-            <h2 class="how-it-works-title">Fonctionnement de EventHub</h2>
+        <div class="how-it-works-container">
+          <svg
+            class="how-arrow arrow-top"
+            viewBox="0 0 300 100"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M 10,80 C 60,10 120,120 280,30"
+              stroke="#cccccc"
+              stroke-width="2"
+              stroke-dasharray="4 4"
+              fill="none"
+            />
+            <polyline
+              points="272,25 282,30 278,40"
+              stroke="#cccccc"
+              stroke-width="2"
+              fill="none"
+            />
+          </svg>
 
-            <div class="how-it-works-container">
+          <svg
+            class="how-arrow arrow-bottom"
+            viewBox="0 0 300 200"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M 280,10 C 290,120 150,180 20,180"
+              stroke="#cccccc"
+              stroke-width="2"
+              fill="none"
+            />
+            <polyline
+              points="30,172 18,180 30,188"
+              stroke="#cccccc"
+              stroke-width="2"
+              fill="none"
+            />
+          </svg>
 
-                <svg class="how-arrow arrow-top" viewBox="0 0 300 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M 10,80 C 60,10 120,120 280,30" stroke="#cccccc" stroke-width="2" stroke-dasharray="4 4" fill="none" />
-                    <polyline points="272,25 282,30 278,40" stroke="#cccccc" stroke-width="2" fill="none" />
-                </svg>
-
-                <svg class="how-arrow arrow-bottom" viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M 280,10 C 290,120 150,180 20,180" stroke="#cccccc" stroke-width="2" fill="none" />
-                    <polyline points="30,172 18,180 30,188" stroke="#cccccc" stroke-width="2" fill="none" />
-                </svg>
-
-                <div class="how-card step-1">
-                    <div class="how-card-icon icon-search">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2a9d8f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                    </div>
-                    <div class="how-card-content">
-                        <h3>Découvrir les événements et les groupes</h3>
-                        <p>Voyez qui organise des événements locaux pour tout ce que vous aimez.</p>
-                        <a href="#evenements" class="how-link">Commencer à explorer</a>
-                    </div>
-                </div>
-
-                <div class="how-card step-2">
-                    <div class="how-card-icon icon-users">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7556d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="9" cy="7" r="4"></circle>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                        </svg>
-                    </div>
-                    <div class="how-card-content">
-                        <h3>Trouvez votre communauté</h3>
-                        <p>Connectez-vous autour d'intérêts communs et profitez d'expériences enrichissantes.</p>
-                    </div>
-                </div>
-
-                <div class="how-card step-3">
-                    <div class="how-card-icon icon-megaphone">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e76f51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18.8 4A2.4 2.4 0 0 1 21 6.6l-1.7 9.9a2.4 2.4 0 0 1-2.4 2H5L1 15V9l4-3.5h11.4A2.4 2.4 0 0 1 18.8 4z"></path>
-                            <path d="M6 15l-1 6"></path>
-                        </svg>
-                    </div>
-                    <div class="how-card-content">
-                        <h3>Créez un groupe pour organiser des événements</h3>
-                        <p>Créez votre propre groupe EventHub et puisez dans une communauté de milliers de personnes.</p>
-                        <a href="/accounts/signup/" class="how-link">Créez un groupe</a>
-                    </div>
-                </div>
-
-                <div class="how-handwritten-tag">
-                    <div class="tag-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f67280" stroke-width="2">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="9" cy="7" r="4"></circle>
-                        </svg>
-                    </div>
-                    <div class="tag-text">
-                        <span>DES AMIS, MAIS</span>
-                        <strong>EN TOUTE SIMPLICITÉ</strong>
-                    </div>
-                </div>
-
+          <div class="how-card step-1">
+            <div class="how-card-icon icon-search">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#2a9d8f"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
             </div>
-
-        </section>
-
-        <!-- COMMUNAUTÉ -->
-        <section class="community-section">
-
-            <div class="community-visual">
-                <img
-                    src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=85"
-                    alt="Des amis réunis autour d'une table"
-                    loading="lazy">
+            <div class="how-card-content">
+              <h3>Découvrir les événements et les groupes</h3>
+              <p>
+                Voyez qui organise des événements locaux pour tout ce que vous
+                aimez.
+              </p>
+              <a href="#evenements" class="how-link">Commencer à explorer</a>
             </div>
+          </div>
 
-            <div class="community-content">
-                <span class="eyebrow">LES MEILLEURES HISTOIRES SE VIVENT ENSEMBLE</span>
-
-                <h2>Votre communauté vous attend.</h2>
-
-                <p>
-                    Un atelier, une sortie, une rencontre professionnelle ou une
-                    nouvelle passion : commencez par un événement et créez des liens.
-                </p>
-
-                <a href="#categories" class="primary-button">
-                    Trouver mon activité <span aria-hidden="true">→</span>
-                </a>
+          <div class="how-card step-2">
+            <div class="how-card-icon icon-users">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#7556d8"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
             </div>
+            <div class="how-card-content">
+              <h3>Trouvez votre communauté</h3>
+              <p>
+                Connectez-vous autour d'intérêts communs et profitez
+                d'expériences enrichissantes.
+              </p>
+            </div>
+          </div>
 
-        </section>
+          <div class="how-card step-3">
+            <div class="how-card-icon icon-megaphone">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#e76f51"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M18.8 4A2.4 2.4 0 0 1 21 6.6l-1.7 9.9a2.4 2.4 0 0 1-2.4 2H5L1 15V9l4-3.5h11.4A2.4 2.4 0 0 1 18.8 4z"
+                ></path>
+                <path d="M6 15l-1 6"></path>
+              </svg>
+            </div>
+            <div class="how-card-content">
+              <h3>Créez un groupe pour organiser des événements</h3>
+              <p>
+                Créez votre propre groupe EventHub et puisez dans une communauté
+                de milliers de personnes.
+              </p>
+              <a href="/accounts/signup/" class="how-link">Créez un groupe</a>
+            </div>
+          </div>
 
-        <!-- ORGANISATEUR (DÉGRADÉ ORANGÉ DOUX ET CHIC) -->
-        
-<!-- ORGANISATEUR -->
-<section class="organizer-section" id="organisateur">
+          <div class="how-handwritten-tag">
+            <div class="tag-icon">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#f67280"
+                stroke-width="2"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <div class="tag-text">
+              <span>DES AMIS, MAIS</span>
+              <strong>EN TOUTE SIMPLICITÉ</strong>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <div class="organizer-content">
-        <span class="eyebrow">VOUS AVEZ UNE IDÉE ?</span>
+      <!-- COMMUNAUTÉ -->
+      <section class="community-section">
+        <div class="community-visual">
+          <img
+            src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=85"
+            alt="Des amis réunis autour d'une table"
+            loading="lazy"
+          />
+        </div>
 
-        <h2>Rassemblez les gens autour de ce qui vous passionne.</h2>
+        <div class="community-content">
+          <span class="eyebrow"
+            >LES MEILLEURES HISTOIRES SE VIVENT ENSEMBLE</span
+          >
 
-        <p>
-            Créez un événement, partagez votre idée et invitez votre
-            communauté à vous rejoindre.
-        </p>
+          <h2>Votre communauté vous attend.</h2>
 
-        <a href="#organisateur" class="organizer-button">
+          <p>
+            Un atelier, une sortie, une rencontre professionnelle ou une
+            nouvelle passion : commencez par un événement et créez des liens.
+          </p>
+
+          <a href="#categories" class="primary-button">
+            Trouver mon activité <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ORGANISATEUR (DÉGRADÉ ORANGÉ DOUX ET CHIC) -->
+
+      <!-- ORGANISATEUR -->
+      <section class="organizer-section" id="organisateur">
+        <div class="organizer-content">
+          <span class="eyebrow">VOUS AVEZ UNE IDÉE ?</span>
+
+          <h2>Rassemblez les gens autour de ce qui vous passionne.</h2>
+
+          <p>
+            Créez un événement, partagez votre idée et invitez votre communauté
+            à vous rejoindre.
+          </p>
+
+          <a href="#organisateur" class="organizer-button">
             Créer un événement <span aria-hidden="true">→</span>
-        </a>
-    </div>
+          </a>
+        </div>
 
-    <div class="organizer-decoration" aria-hidden="true">
-        <span>✳</span>
-        <span>♡</span>
-        <span>✦</span>
-    </div>
-
-</section>
-
-
+        <div class="organizer-decoration" aria-hidden="true">
+          <span>✳</span>
+          <span>♡</span>
+          <span>✦</span>
+        </div>
+      </section>
     </main>
 
     <!-- FOOTER -->
     <footer class="footer">
+      <div class="footer-top">
+        <a href="{% url 'home' %}" class="logo">
+          <span class="logo-symbol">e</span>
+          <span>Event<span class="logo-accent">Hub</span></span>
+        </a>
 
-        <div class="footer-top">
+        <p>Des passions communes, des rencontres inoubliables.</p>
 
-            <a href="{% url 'home' %}" class="logo">
-                <span class="logo-symbol">e</span>
-                <span>Event<span class="logo-accent">Hub</span></span>
-            </a>
+        <nav class="footer-links" aria-label="Liens de pied de page">
+          <a href="#evenements">Événements</a>
+          <a href="#categories">Catégories</a>
+          <a href="#organisateur">Organisateurs</a>
+        </nav>
+      </div>
 
-            <p>Des passions communes, des rencontres inoubliables.</p>
-
-            <nav class="footer-links" aria-label="Liens de pied de page">
-                <a href="#evenements">Événements</a>
-                <a href="#categories">Catégories</a>
-                <a href="#organisateur">Organisateurs</a>
-            </nav>
-
-        </div>
-
-        <div class="footer-bottom">
-            <span>© 2026 EventHub. Tous droits réservés.</span>
-            <span>Fait pour rapprocher les communautés.</span>
-        </div>
-
+      <div class="footer-bottom">
+        <span>© 2026 EventHub. Tous droits réservés.</span>
+        <span>Fait pour rapprocher les communautés.</span>
+      </div>
     </footer>
-
-</body>
+  </body>
 </html>
