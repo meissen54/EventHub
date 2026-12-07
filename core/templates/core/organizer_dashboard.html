@@ -1,77 +1,96 @@
-{% load static %}
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+{% extends "core/base_dashboard.html" %} {% block title %}Espace Organisateur |
+EventHub{% endblock %} {% block page_heading %}Tableau de bord organisateur{%
+endblock %} {% block content %}{% endblock %}
 
-    <title>{% block title %}EventHub Dashboard{% endblock %}</title>
+<div class="participant-dashboard organizer-dashboard">
+  <!-- BIENVENUE -->
+  <section class="welcome-section">
+    <div>
+      <h2>Bienvenue {{ request.user.username }} ! 👋</h2>
+      <p>
+        Gérez vos événements, suivez les inscriptions et développez votre
+        communauté.
+      </p>
+    </div>
 
-    <link rel="stylesheet" href="{% static 'core/css/dashboard.css' %}" />
-  </head>
+    <a href="{% url 'create_event' %}" class="welcome-btn">
+      Créer un événement
+      <span>+</span>
+    </a>
+  </section>
 
-  <body>
-    <div class="dashboard">
-      <aside class="sidebar">
-        <h2 class="logo">EventHub<span>.</span></h2>
+  <!-- STATISTIQUES -->
+  <section class="stats-grid">
+    <div class="stat-card event-stat">
+      <div class="stat-icon">📅</div>
+      <div class="stat-info">
+        <h4>Mes événements</h4>
+        <h2>{{ total_events }}</h2>
+        <p>Événements créés</p>
+      </div>
+    </div>
 
-        <div class="user-info">
-          <div class="avatar">{{ request.user.username|first|upper }}</div>
+    <div class="stat-card formation-stat">
+      <div class="stat-icon">👥</div>
+      <div class="stat-info">
+        <h4>Participants</h4>
+        <h2>{{ total_participants }}</h2>
+        <p>Participants inscrits</p>
+      </div>
+    </div>
+  </section>
 
-          <div>
-            <strong>{{ request.user.username }}</strong>
-            <small>{{ dashboard_role }}</small>
-          </div>
+  <!-- MES ÉVÉNEMENTS -->
+  <section class="dashboard-section">
+    <div class="section-header">
+      <div>
+        <h2>Mes derniers événements</h2>
+        <p>Retrouvez et gérez les événements que vous avez créés.</p>
+      </div>
+
+      <a href="{% url 'create_event' %}" class="section-btn">
+        + Créer un événement
+      </a>
+    </div>
+
+    <div class="cards-grid">
+      {% for event in events %}
+
+      <article class="event-card">
+        <div class="card-label">📅 Événement</div>
+
+        <h3>{{ event.title }}</h3>
+
+        <p class="card-description">{{ event.description|truncatewords:20 }}</p>
+
+        <div class="card-details">
+          <p>📍 <span>{{ event.location }}</span></p>
+          <p>📅 <span>{{ event.date|date:"d/m/Y H:i" }}</span></p>
+          <p>👥 <span>Capacité : {{ event.capacity }}</span></p>
         </div>
 
-        <nav class="menu">
-          <a href="{% url 'dashboard' %}"> <span>⌂</span> Dashboard </a>
+        <div class="formation-participants">
+          👥 {{ event.registrations.count }} inscriptions
+        </div>
+      </article>
 
-          {% if dashboard_role == "Organisateur" %}
-          <a href="{% url 'create_event' %}">
-            <span>＋</span> Créer un événement
-          </a>
-          <a href="{% url 'my_events' %}"> <span>▣</span> Mes événements </a>
+      {% empty %}
 
-          {% elif dashboard_role == "Formateur" %}
-          <a href="{% url 'formation_create' %}">
-            <span>＋</span> Créer une formation
-          </a>
-          <a href="{% url 'my_formations' %}">
-            <span>▣</span> Mes formations
-          </a>
+      <div class="empty-state">
+        <span>📅</span>
+        <h3>Aucun événement créé</h3>
+        <p>
+          Vous n'avez pas encore créé d'événements. Commencez dès maintenant !
+        </p>
 
-          {% elif dashboard_role == "Participant" %}
-          <a href="{% url 'events' %}">
-            <span>⌕</span> Explorer les événements
-          </a>
-          <a href="{% url 'my_registrations' %}">
-            <span>▣</span> Mes inscriptions
-          </a>
-          {% endif %}
+        <a href="{% url 'create_event' %}" class="section-btn">
+          Créer mon premier événement →
+        </a>
+      </div>
 
-          <a href="{% url 'profile' %}"> <span>♙</span> Mon profil </a>
-
-          <a href="{% url 'logout' %}"> <span>↪</span> Déconnexion </a>
-        </nav>
-      </aside>
-
-      <main class="main-content">
-        <header class="topbar">
-          <div>
-            <h3>{% block page_heading %}Dashboard{% endblock %}</h3>
-            <p>Bienvenue sur votre espace EventHub</p>
-          </div>
-
-          <div class="top-user">{{ request.user.username }}</div>
-        </header>
-
-        {% if messages %} {% for message in messages %}
-        <div class="message">{{ message }}</div>
-        {% endfor %} {% endif %}
-
-        <section class="content">{% block content %} {% endblock %}</section>
-      </main>
+      {% endfor %}
     </div>
-  </body>
-</html>
+  </section>
+</div>
+
+{% endblock %}

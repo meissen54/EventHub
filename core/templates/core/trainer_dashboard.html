@@ -1,50 +1,98 @@
-{% extends 'core/base_dashboard.html' %} {% block title %} Espace Formateur |
+{% extends "core/base_dashboard.html" %} {% block title %} Espace Formateur |
 EventHub {% endblock %} {% block page_heading %} Tableau de bord formateur {%
-endblock %} {% block content %}{% endblock %}
+endblock %} {% block content %} {% endblock %}
 
-<h2>Vue d'ensemble</h2>
-
-<div class="stats-grid">
-  <div class="stat-card">
-    <h4>Mes formations</h4>
-    <h2>{{ total_formations }}</h2>
-    <p>Formations créées</p>
-  </div>
-
-  <div class="stat-card">
-    <h4>Participants</h4>
-    <h2>{{ total_students }}</h2>
-    <p>Participants inscrits</p>
-  </div>
-</div>
-
-<div class="section-header">
-  <h2>Mes dernières formations</h2>
-
-  <a href="{% url 'formation_create' %}" class="primary-btn">
-    + Créer une formation
-  </a>
-</div>
-
-<div class="activity-list">
-  {% for formation in formations %}
-
-  <div class="activity-card">
+<div class="participant-dashboard trainer-dashboard">
+  <!-- BIENVENUE -->
+  <section class="welcome-section">
     <div>
-      <h3>{{ formation.title }}</h3>
-      <p>{{ formation.location }}</p>
-      <p>{{ formation.date|date:"d/m/Y H:i" }}</p>
-      <p>Durée : {{ formation.duration }}</p>
+      <h2>Bienvenue {{ request.user.username }} ! 👋</h2>
+      <p>
+        Gérez vos formations et suivez les participants inscrits à vos
+        différentes activités.
+      </p>
     </div>
 
-    <span class="status"> {{ formation.enrollments.count }} inscriptions </span>
-  </div>
+    <a href="{% url 'formation_create' %}" class="welcome-btn">
+      Créer une formation
+      <span>+</span>
+    </a>
+  </section>
 
-  {% empty %}
+  <!-- STATISTIQUES -->
+  <section class="stats-grid">
+    <div class="stat-card formation-stat">
+      <div class="stat-icon">🎓</div>
+      <div class="stat-info">
+        <h4>Mes formations</h4>
+        <h2>{{ total_formations }}</h2>
+        <p>Formations créées</p>
+      </div>
+    </div>
 
-  <p>Vous n'avez pas encore créé de formations.</p>
+    <div class="stat-card event-stat">
+      <div class="stat-icon">👥</div>
+      <div class="stat-info">
+        <h4>Participants</h4>
+        <h2>{{ total_students }}</h2>
+        <p>Participants inscrits</p>
+      </div>
+    </div>
+  </section>
 
-  {% endfor %}
+  <!-- MES FORMATIONS -->
+  <section class="dashboard-section">
+    <div class="section-header">
+      <div>
+        <h2>Mes dernières formations</h2>
+        <p>Retrouvez les formations que vous avez créées.</p>
+      </div>
+
+      <a href="{% url 'formation_create' %}" class="section-btn">
+        + Créer une formation
+      </a>
+    </div>
+
+    <div class="cards-grid">
+      {% for formation in formations %}
+
+      <article class="event-card formation-card">
+        <div class="card-label">🎓 Formation</div>
+
+        <h3>{{ formation.title }}</h3>
+
+        <p class="card-description">
+          {{ formation.description|truncatewords:20 }}
+        </p>
+
+        <div class="card-details">
+          <p>📍 <span>{{ formation.location }}</span></p>
+          <p>📅 <span>{{ formation.date|date:"d/m/Y H:i" }}</span></p>
+          <p>⏱️ <span>Durée : {{ formation.duration }}</span></p>
+        </div>
+
+        <div class="formation-participants">
+          👥 {{ formation.enrollments.count }} inscriptions
+        </div>
+      </article>
+
+      {% empty %}
+
+      <div class="empty-state">
+        <span>🎓</span>
+        <h3>Aucune formation créée</h3>
+        <p>
+          Vous n'avez pas encore créé de formations. Commencez dès maintenant !
+        </p>
+
+        <a href="{% url 'formation_create' %}" class="section-btn">
+          Créer ma première formation →
+        </a>
+      </div>
+
+      {% endfor %}
+    </div>
+  </section>
 </div>
 
 {% endblock %}

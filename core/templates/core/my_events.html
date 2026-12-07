@@ -1,42 +1,70 @@
-{% extends 'core/base_dashboard.html' %} {% block page_heading %}Mes
-événements{% endblock %} {% block content %}
+{% extends 'core/base_dashboard.html' %} {% block title %}Mes événements
+|EventHub {% endblock %} {% block page_heading %} Mes événements {% endblock %}
+{% block content %}
 
-<div class="section-header">
-  <h2>Liste de mes événements</h2>
+<div class="my-events-page">
+  <div class="events-header">
+    <div>
+      <h2>Liste de mes événements</h2>
+      <p>Consultez et gérez tous les événements que vous avez créés.</p>
+    </div>
 
-  <a href="{% url 'create_event' %}" class="primary-btn"> + Ajouter </a>
-</div>
-
-<table class="data-table">
-  <thead>
-    <tr>
-      <th>Titre</th>
-      <th>Date</th>
-      <th>Lieu</th>
-      <th>Participants</th>
-    </tr>
-  </thead>
-
-  <tbody>
-    {% for event in events %}
-    <a href="{% url 'manage_participants' 'event' event.id %}">
-      Voir les participants
+    <a href="{% url 'create_event' %}" class="primary-btn">
+      + Ajouter un événement
     </a>
-    <tr>
-      <td>{{ event.title }}</td>
-      <td>{{ event.date|date:"d/m/Y" }}</td>
-      <td>{{ event.location }}</td>
-      <td>{{ event.registrations.count }}</td>
-    </tr>
+  </div>
 
-    {% empty %}
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Date</th>
+          <th>Lieu</th>
+          <th>Participants</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
 
-    <tr>
-      <td colspan="4">Aucun événement créé.</td>
-    </tr>
+      <tbody>
+        {% for event in events %}
+        <tr>
+          <td class="event-title">{{ event.title }}</td>
 
-    {% endfor %}
-  </tbody>
-</table>
+          <td>{{ event.date|date:"d/m/Y H:i" }}</td>
+
+          <td>{{ event.location }}</td>
+
+          <td>
+            <span class="participants-count">
+              {{ event.registrations.count }}
+            </span>
+          </td>
+
+          <td>
+            <a
+              href="{% url 'manage_participants' 'event' event.id %}"
+              class="view-participants-btn"
+            >
+              Voir les participants
+            </a>
+          </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+          <td colspan="5" class="empty-events">
+            <span>📅</span>
+            <p>Aucun événement créé pour le moment.</p>
+            <a href="{% url 'create_event' %}" class="primary-btn">
+              Créer mon premier événement
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
 
 {% endblock %}

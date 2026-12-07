@@ -1,48 +1,84 @@
-{% extends 'core/base_dashboard.html' %} {% block page_heading %}Mes
-inscriptions{% endblock %} {% block content %}
+{% extends "core/base_dashboard.html" %} {% block title %} Mes inscriptions |
+EventHub {% endblock %} {% block page_heading %} Mes inscriptions {% endblock %}
+{% block content %}
 
-<h2>Mes événements</h2>
-
-<div class="activity-list">
-  {% for registration in registrations %}
-
-  <div class="activity-card">
-    <div>
-      <h3>{{ registration.event.title }}</h3>
-      <p>{{ registration.event.date|date:"d/m/Y" }}</p>
-      <p>{{ registration.event.location }}</p>
+<div class="participant-dashboard registrations-page">
+  <!-- MES ÉVÉNEMENTS -->
+  <section class="dashboard-section">
+    <div class="section-header">
+      <div>
+        <h2>📅 Mes événements</h2>
+        <p>Consultez vos inscriptions aux différents événements.</p>
+      </div>
     </div>
 
-    <span class="status"> {{ registration.get_status_display }} </span>
-  </div>
+    <div class="activity-list">
+      {% for registration in registrations %}
 
-  {% empty %}
+      <article class="activity-card">
+        <div class="activity-info">
+          <h3>{{ registration.event.title }}</h3>
 
-  <p>Vous n'êtes inscrit à aucun événement.</p>
+          <div class="card-details">
+            <p>📅 <span>{{ registration.event.date|date:"d/m/Y" }}</span></p>
+            <p>📍 <span>{{ registration.event.location }}</span></p>
+          </div>
+        </div>
 
-  {% endfor %}
-</div>
+        <span class="status"> {{ registration.get_status_display }} </span>
+      </article>
 
-<h2>Mes formations</h2>
+      {% empty %}
 
-<div class="activity-list">
-  {% for enrollment in enrollments %}
+      <div class="empty-state">
+        <span>📅</span>
+        <h3>Aucune inscription à un événement</h3>
+        <p>Vous pouvez découvrir les événements disponibles.</p>
+        <a href="{% url 'events' %}" class="section-btn">
+          Découvrir les événements →
+        </a>
+      </div>
 
-  <div class="activity-card">
-    <div>
-      <h3>{{ enrollment.formation.title }}</h3>
-      <p>{{ enrollment.formation.date|date:"d/m/Y" }}</p>
-      <p>{{ enrollment.formation.location }}</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- MES FORMATIONS -->
+  <section class="dashboard-section">
+    <div class="section-header">
+      <div>
+        <h2>🎓 Mes formations</h2>
+        <p>Suivez les formations auxquelles vous participez.</p>
+      </div>
     </div>
 
-    <span class="status"> {{ enrollment.get_status_display }} </span>
-  </div>
+    <div class="activity-list">
+      {% for enrollment in enrollments %}
 
-  {% empty %}
+      <article class="activity-card formation-activity">
+        <div class="activity-info">
+          <h3>{{ enrollment.formation.title }}</h3>
 
-  <p>Vous n'êtes inscrit à aucune formation.</p>
+          <div class="card-details">
+            <p>📅 <span>{{ enrollment.formation.date|date:"d/m/Y" }}</span></p>
+            <p>📍 <span>{{ enrollment.formation.location }}</span></p>
+          </div>
+        </div>
 
-  {% endfor %}
+        <span class="status"> {{ enrollment.get_status_display }} </span>
+      </article>
+
+      {% empty %}
+
+      <div class="empty-state">
+        <span>🎓</span>
+        <h3>Aucune inscription à une formation</h3>
+        <p>Découvrez les formations disponibles.</p>
+      </div>
+
+      {% endfor %}
+    </div>
+  </section>
 </div>
 
 {% endblock %}
